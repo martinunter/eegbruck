@@ -1,0 +1,156 @@
+/* ============================================================
+   EEG Bruck – Design-Entwurf Dezember 2026
+   Farben aus dem Vereinslogo (Hand + Sonne), Schrift lokal gehostet.
+   Nur von templates/entwurf.html.twig verwendet.
+   ============================================================ */
+
+@font-face { font-family: "Atkinson Next"; src: url("../fonts/atkinson-next-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Next"; src: url("../fonts/atkinson-next-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Atkinson Next"; src: url("../fonts/atkinson-next-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Atkinson Next"; src: url("../fonts/atkinson-next-800.woff2") format("woff2"); font-weight: 800; font-style: normal; font-display: swap; }
+
+:root {
+  --wald:   #1d2a22;   /* Waldsilhouette im Logo – Text */
+  --himmel: #4fa3d8;   /* Hand im Logo – Flächen */
+  --fluss:  #1f5f8b;   /* abgedunkeltes Himmelblau – Links, AA auf Weiß */
+  --sonne:  #ffc814;   /* Sonne im Logo – die eine laute Fläche */
+  --glut:   #d4261c;   /* Rot im Logo – nur Fokus */
+  --papier: #ffffff;
+  --nebel:  #eef5fa;   /* sehr helles Himmelblau – Wechselfläche */
+
+  --schrift: "Atkinson Next", "Atkinson Hyperlegible", system-ui, sans-serif;
+  --breite: 72rem;
+  --text-breite: 38rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body.e {
+  margin: 0;
+  font-family: var(--schrift);
+  font-size: 1.125rem;          /* 18 px – Zielgruppe liest gern groß */
+  line-height: 1.6;
+  color: var(--wald);
+  background: var(--papier);
+}
+.e img { max-width: 100%; height: auto; }
+.e a { color: var(--fluss); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+.e a:hover { text-decoration-thickness: 2px; }
+.e :focus-visible { outline: 3px solid var(--glut); outline-offset: 3px; }
+
+:where(.e) :where(h1, h2, h3) { margin: 0; line-height: 1.1; letter-spacing: -.015em; }
+.e h1 { font-size: clamp(2.75rem, 8vw, 5.5rem); font-weight: 800; letter-spacing: -.035em; line-height: .98; }
+.e h2 { font-size: clamp(1.6rem, 3.2vw, 2.25rem); font-weight: 800; margin-bottom: 1.25rem; }
+.e h3 { font-size: 1.25rem; font-weight: 700; }
+.e :where(p) { margin: 0 0 1em; max-width: var(--text-breite); }
+
+.e-wrap { max-width: var(--breite); margin: 0 auto; padding: 0 1.5rem; }
+
+/* ── Hinweisleiste (nur im Entwurf) ── */
+.e-hinweis { margin: 0; padding: .5rem 1.5rem; font-size: .9rem; background: var(--wald); color: #fff; text-align: center; max-width: none !important; }
+.e-hinweis a { color: var(--sonne); }
+
+/* ── Kopf ── */
+.e-kopf { padding: 1.25rem 0; }
+.e-kopf-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; }
+.e-marke { display: flex; align-items: center; gap: .75rem; color: var(--wald) !important; text-decoration: none; font-weight: 700; line-height: 1.15; font-size: 1rem; }
+.e-nav { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; margin: 0; padding: 0; font-size: 1rem; }
+.e-nav a { color: var(--wald); text-decoration: none; }
+.e-nav a:hover { text-decoration: underline; }
+.e-nav-cta { font-weight: 700; border-bottom: 3px solid var(--sonne); }
+.e-nav-cta:hover { text-decoration: none !important; background: var(--sonne); }
+
+/* ── Hero: großes Wort links, Originallogo rechts ── */
+.e-hero { padding: clamp(2.5rem, 7vw, 6rem) 0 clamp(3rem, 7vw, 5.5rem); }
+.e-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem 4rem; align-items: center; }
+.e-hero h1 { margin-bottom: 1.75rem; max-width: 11ch; }
+.e-lead { font-size: 1.25rem; }
+.e-aktionen { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
+.e-knopf {
+  display: inline-block; padding: .85rem 1.5rem;
+  background: var(--wald); color: #fff !important; text-decoration: none !important;
+  font-weight: 700; border-radius: 4px;
+}
+.e-knopf:hover { background: #000; }
+.e-link { font-weight: 700; }
+.e-eckpunkte { list-style: none; margin: 2.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 2rem; font-size: 1rem; }
+.e-eckpunkte li::before { content: "✓"; color: var(--fluss); font-weight: 800; margin-right: .45rem; }
+.e-hero-logo { width: clamp(9rem, 22vw, 16rem); }
+
+/* ── Preise: die eine laute Fläche ── */
+.e-preise { background: var(--sonne); padding: clamp(2.5rem, 6vw, 4.5rem) 0; }
+.e-preise h2 { max-width: 20ch; }
+.e-preis-paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 3rem; margin: 2rem 0 1.5rem; }
+.e-preis-paar > div { border-top: 3px solid var(--wald); padding-top: 1rem; }
+.e-preis-paar dt { font-weight: 700; font-size: 1.125rem; }
+.e-preis-paar dd { margin: 0; max-width: 26rem; }
+.e-preis { white-space: nowrap; font-size: clamp(2.25rem, 5.2vw, 4rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin: .25rem 0 .5rem !important; font-variant-numeric: tabular-nums; }
+.e-stand { font-size: 1rem; margin: 0; }
+.e-preise a { color: var(--wald); font-weight: 700; }
+
+/* ── Abschnitte ── */
+.e-abschnitt { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+.e-abschnitt-blau { background: var(--nebel); }
+.e-abschnitt-linie { border-top: 1px solid #cfdde6; }
+.e-zwei { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 5rem; }
+.e-liste { margin: 0; padding-left: 1.2rem; }
+.e-liste li { margin-bottom: .35rem; }
+.e-beides { margin-top: 2.5rem; font-style: italic; }
+
+/* ── Schritte: echte Reihenfolge → nummeriert ── */
+.e-schritte { list-style: none; counter-reset: schritt; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+.e-schritte li { counter-increment: schritt; position: relative; padding-top: 3.75rem; }
+.e-schritte li::before {
+  content: counter(schritt);
+  position: absolute; top: 0; left: 0;
+  width: 2.75rem; height: 2.75rem; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--himmel); color: #fff; font-weight: 800; font-size: 1.25rem;
+}
+.e-schritte li:not(:last-child)::after {   /* Verbindungslinie zum nächsten Schritt */
+  content: ""; position: absolute; top: 1.375rem; left: 3.25rem; right: -1.5rem;
+  border-top: 2px dashed var(--himmel);
+}
+.e-schritte h3 { margin-bottom: .5rem; }
+.e-schritte p { font-size: 1rem; }
+
+/* ── Fragen ── */
+.e-schmal { max-width: calc(var(--text-breite) + 3rem); }
+.e-frage { border-top: 1px solid #cfdde6; }
+.e-frage:last-of-type { border-bottom: 1px solid #cfdde6; }
+.e-frage summary { cursor: pointer; padding: 1rem 0; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.e-frage summary::-webkit-details-marker { display: none; }
+.e-frage summary::after { content: "+"; font-weight: 400; font-size: 1.5rem; line-height: 1; color: var(--fluss); }
+.e-frage[open] summary::after { content: "–"; }
+.e-frage p { padding-bottom: .75rem; }
+
+/* ── Vorstand: Liste statt Karten ── */
+.e-vorstand { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem 3rem; }
+.e-vorstand li { display: flex; flex-direction: column; }
+.e-name { font-weight: 700; }
+.e-rolle { font-size: 1rem; margin-bottom: .2rem; }
+.e-vorstand a { font-size: 1rem; font-variant-numeric: tabular-nums; }
+.e-schluss { margin-top: 3rem; font-size: 1.25rem; }
+.e-schluss a { font-weight: 700; white-space: nowrap; }
+
+/* ── Fuß ── */
+.e-fuss { background: var(--wald); color: #e9efe9; padding: 2.5rem 0; font-size: 1rem; }
+.e-fuss a { color: #fff; }
+.e-fuss-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; }
+.e-fuss p { margin: 0; }
+
+/* ── Mobil ── */
+@media (max-width: 52rem) {
+  .e-hero-inner { grid-template-columns: 1fr; }
+  .e-hero-logo { order: -1; width: 8rem; }
+  .e-zwei, .e-preis-paar { grid-template-columns: 1fr; }
+  .e-schritte { grid-template-columns: 1fr; gap: 1.5rem; }
+  .e-schritte li { padding: 0 0 0 4rem; min-height: 2.75rem; }
+  .e-schritte li:not(:last-child)::after { top: 3rem; bottom: -1.5rem; left: 1.375rem; right: auto; border-top: 0; border-left: 2px dashed var(--himmel); }
+  .e-vorstand { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 32rem) {
+  .e-vorstand { grid-template-columns: 1fr; }
+  .e-nav { gap: .25rem 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
