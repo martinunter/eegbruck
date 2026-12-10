@@ -1,24 +1,17 @@
 ---
 title: Kontakt
-untertitel: "Für nähere Infos und Fragen kontaktieren Sie uns gerne telefonisch, per E-Mail oder über das Kontaktformular."
+untertitel: "Schreiben Sie uns eine E-Mail oder nutzen Sie das Kontaktformular. Wir melden uns so bald wie möglich."
 
 # ── Abschnitts-Überschriften ──
-abschnitt_kontakte: "Ihre Ansprechpartner"
+abschnitt_kontakte: "Per E-Mail"
 abschnitt_formular: "Nachricht senden"
 
-# ── Standort-Eintrag ──
-standort: "Bruck an der Glocknerstraße & Pinzgauer Zentralraum, Salzburg"
-
-# ── Ansprechpartner ──
+# ── Ansprechpartner (E-Mail-Adressen des Vereins, keine privaten Adressen) ──
 kontakte:
-    - rolle: "Obmann"
-      name: "DI Johann Gratz"
-      tel: "+43 664 160 05 35"
+    - zweck: "Allgemeine Fragen, Mitgliedschaft, Beitritt"
       mail: "info@eegbruckpinzgau.at"
-    - rolle: "Kassier"
-      name: "Stefan Hörbiger"
-      tel: "+43 676 868 71 747"
-      mail: "stefan.hoerbiger@sbg.at"
+    - zweck: "Abrechnung, Rechnungen und Gutschriften"
+      mail: "kassa@eegbruckpinzgau.at"
 
 # ── Kontaktformular-Felder ──
 formular:
@@ -33,9 +26,10 @@ formular:
         - "Mitgliedschaft / Beitritt"
         - "Einspeisung (PV-Anlage)"
         - "Fragen zu Tarifen"
+        - "Abrechnung"
         - "Sonstiges"
 
-hinweis_netzgebiet: "Die EEG steht allen Personen offen, die im Netzgebiet des Pinzgauer Zentralraums wohnhaft sind und über einen österreichischen Zählpunkt (Netzbetreiber Salzburg Netz) verfügen."
+hinweis_netzgebiet: "Alle, deren Zählpunkt am Umspannwerk Bruck (Netzbetreiber Salzburg Netz) angeschlossen ist. Ob das bei Ihnen zutrifft, zeigt die Nahebereichsabfrage von Salzburg Netz."
 
 # ── Grav Form Plugin Definition ──
 form:
@@ -53,6 +47,4 @@ form:
         reset: true
 ---
 
-Haben Sie Fragen zur Mitgliedschaft, zur Einspeisung oder zu den Tarifen? Schreiben Sie
-uns über das Formular oder wenden Sie sich direkt an unsere Ansprechpartner. Wir freuen
-uns auf Ihre Nachricht.
+[Zur Nahebereichsabfrage von Salzburg Netz](https://www.salzburgnetz.at/stromnetz/energiegemeinschaften/nahebereichsabfrage.html)

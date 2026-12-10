@@ -1,20 +1,22 @@
 {% extends 'partials/base.html.twig' %}
 {% block content %}
-<div class="page-hero"><div class="container">
-  <h1>{{ page.title }}</h1>
-  {% if page.header.untertitel %}<p>{{ page.header.untertitel }}</p>{% endif %}
-</div></div>
-
-<section class="section" style="padding-top:0;"><div class="container">
-  <div class="news-grid">
-    {% for item in page.collection %}
-    <div class="news-card"><div class="news-card-body">
-      <div class="news-date">{{ item.date|date('d.m.Y') }}</div>
-      <h3>{{ item.title }}</h3>
-      <p>{{ (item.header.teaser ?: item.content)|striptags|trim|truncate(160, true, ' …') }}</p>
-      <a class="read-more" href="{{ item.url }}">Weiterlesen →</a>
-    </div></div>
-    {% endfor %}
+<section class="e-seitenkopf">
+  <div class="e-wrap">
+    <h1>{{ page.title }}</h1>
+    {% if page.header.untertitel %}<p class="e-lead">{{ page.header.untertitel }}</p>{% endif %}
   </div>
-</div></section>
+</section>
+<section class="e-abschnitt e-abschnitt-oben">
+  <div class="e-wrap e-schmal">
+    <ul class="e-beitraege">
+      {% for item in page.collection %}
+      <li>
+        <p class="e-datum"><time datetime="{{ item.date|date('Y-m-d') }}">{{ item.date|date('d.m.Y') }}</time></p>
+        <h2 class="e-h2-klein"><a href="{{ item.url }}">{{ item.title }}</a></h2>
+        <p>{{ (item.header.teaser ?: item.content)|striptags|trim|truncate(160, true, ' …') }}</p>
+      </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
 {% endblock %}

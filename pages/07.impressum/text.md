@@ -10,8 +10,7 @@ Erneuerbare-Energie-Gemeinschaft (gemeinnütziger Verein)
 Bruck an der Glocknerstraße, Salzburg, Österreich
 
 **Obmann:** DI Johann Gratz
-**Telefon:** +43 664 160 05 35
-**E-Mail:** info@eegbruckpinzgau.at
+**E-Mail:** info@eegbruckpinzgau.at (Abrechnung: kassa@eegbruckpinzgau.at)
 
 > _Bitte vor Veröffentlichung ergänzen:_ ZVR-Zahl des Vereins, ladungsfähige Anschrift,
 > ggf. UID-Nummer.

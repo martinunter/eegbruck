@@ -1,3 +1,4 @@
+{% set b = base_url_absolute %}
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -8,15 +9,17 @@
   <meta property="og:title" content="{{ page.home ? 'EEG Bruck & Pinzgauer Zentralraum' : page.title ~ ' – EEG Bruck & Pinzgauer Zentralraum' }}">
   <meta property="og:description" content="{{ site.metadata.description }}">
   <meta property="og:type" content="website">
-  <link rel="icon" href="{{ url('theme://images/eeg-logo.svg') }}">
-  <link rel="stylesheet" href="{{ url('theme://css/main.css') }}">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  {% if page.header.metadata.robots %}<meta name="robots" content="{{ page.header.metadata.robots }}">{% endif %}
+  <link rel="icon" href="{{ url('theme://images/eeg-logo-2023.png') }}">
+  <link rel="preload" href="{{ url('theme://fonts/atkinson-next-400.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ url('theme://fonts/atkinson-next-800.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url('theme://css/site.css') }}">
 </head>
-<body>
+<body class="e">
 {% include 'partials/header.html.twig' %}
+<main>
 {% block content %}{% endblock %}
+</main>
 {% include 'partials/footer.html.twig' %}
-<script src="{{ url('theme://js/main.js') }}"></script>
 </body>
 </html>
