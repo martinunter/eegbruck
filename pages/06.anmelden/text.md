@@ -8,12 +8,14 @@ untertitel: "Unverbindlich abklären, ob ein Beitritt zur EEG für Sie Sinn mach
 Wenn Sie gerne unverbindlich abklären möchten, ob der Beitritt zur EEG Sinn macht,
 nehmen Sie einfach Kontakt mit uns auf. Wir senden Ihnen das **Datenerhebungsblatt** zu
 und besprechen gemeinsam alle weiteren Schritte. Sie erreichen uns per E-Mail unter
-[info@eegbruckpinzgau.at](mailto:info@eegbruckpinzgau.at) oder jederzeit telefonisch beim Vorstand.
+[info@eegbruckpinzgau.at](mailto:info@eegbruckpinzgau.at) oder über das [Kontaktformular](/kontakt).
+
+Der Beitritt ist für alle gleich: ob Sie Strom einspeisen, beziehen oder beides.
 
 ### Voraussetzungen für eine Teilnahme
 
-- Wohnsitz bzw. Zählpunkt im **Netzgebiet des Pinzgauer Zentralraums**
-- Österreichischer Zählpunkt beim **Netzbetreiber Salzburg Netz**
+- Ihr Zählpunkt ist am **Umspannwerk Bruck** angeschlossen (Netzbetreiber **Salzburg Netz**), ungefähr im Raum Taxenbach bis Niedernsill
+- Ob das zutrifft, zeigt die [Nahebereichsabfrage von Salzburg Netz](https://www.salzburgnetz.at/stromnetz/energiegemeinschaften/nahebereichsabfrage.html). Maßgeblich ist der regionale Nahebereich (dasselbe Umspannwerk).
 
 ### So geht's weiter
 

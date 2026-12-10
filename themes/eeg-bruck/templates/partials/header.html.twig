@@ -1,23 +1,19 @@
-<header class="site-header">
-  <div class="container">
-    <nav class="nav-inner">
-      <a href="{{ base_url_absolute }}" class="nav-logo">
-        <img src="{{ url('theme://images/eeg-logo.svg') }}" alt="EEG Bruck Logo" width="40" height="40">
-        <span>EEG Bruck<small>Pinzgauer Zentralraum</small></span>
-      </a>
-      <button class="nav-toggle" aria-label="Menü öffnen" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-      <div class="nav-menu">
-        <ul class="nav-links">
-          <li><a href="{{ base_url_absolute }}">Home</a></li>
-          <li><a href="{{ base_url_absolute }}/leistungen">Leistungen</a></li>
-          <li><a href="{{ base_url_absolute }}/aktuelle-tarife">Aktuelle Tarife</a></li>
-          <li><a href="{{ base_url_absolute }}/aktuelles">Aktuelles</a></li>
-          <li><a href="{{ base_url_absolute }}/anmelden">Anmelden</a></li>
-          <li><a href="{{ base_url_absolute }}/kontakt" class="btn btn-primary">Kontakt</a></li>
-        </ul>
-      </div>
+{% set b = base_url_absolute %}
+{% set r = page.route %}
+<header class="e-kopf">
+  <div class="e-wrap e-kopf-inner">
+    <a href="{{ b }}/" class="e-marke">
+      <img src="{{ url('theme://images/eeg-logo-2023.png') }}" alt="" width="52" height="48">
+      <span>EEG Bruck<br>und Pinzgauer Zentralraum</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <ul class="e-nav">
+        <li><a href="{{ b }}/leistungen"{% if r starts with '/leistungen' %} aria-current="page"{% endif %}>So funktioniert's</a></li>
+        <li><a href="{{ b }}/aktuelle-tarife"{% if r starts with '/aktuelle-tarife' %} aria-current="page"{% endif %}>Tarife</a></li>
+        <li><a href="{{ b }}/aktuelles"{% if r starts with '/aktuelles' %} aria-current="page"{% endif %}>Aktuelles</a></li>
+        <li><a href="{{ b }}/kontakt"{% if r starts with '/kontakt' %} aria-current="page"{% endif %}>Kontakt</a></li>
+        <li><a href="{{ b }}/anmelden" class="e-nav-cta"{% if r starts with '/anmelden' %} aria-current="page"{% endif %}>Mitglied werden</a></li>
+      </ul>
     </nav>
   </div>
 </header>

@@ -1,113 +1,110 @@
 ---
 title: Home
+template: home
 # ─────────────────────────────────────────────────────────────
-#  STARTSEITE — alle Abschnitte in einer Datei (leicht zu pflegen)
-#  Texte hinter dem ":" ändern. Listen-Einträge mit "-" ergänzen/löschen.
+#  STARTSEITE – alle Abschnitte in dieser Datei.
+#  Text hinter dem ":" ändern, Listeneinträge mit "-" ergänzen oder löschen.
+#  Platzhalter in [eckigen Klammern] vor Go-live prüfen.
 # ─────────────────────────────────────────────────────────────
 
-# ── HERO ──────────────────────────────────────────────────────
 hero:
-    tag: "Erneuerbare Energiegemeinschaft"
-    titel: "Grüner Strom aus dem Pinzgau – fair & regional"
-    untertitel: "Nachhaltige Energielösungen für die Zukunft. Die EEG Bruck verbindet Erzeuger und Verbraucher von erneuerbarer Energie im Pinzgauer Zentralraum."
-    cta_text: "Kontaktieren Sie uns"
-    cta_url: "/kontakt"
-    badges:
-        - "Kein Mitgliedsbeitrag"
-        - "Keine Bindung"
-        - "100% Regional"
-        - "Günstigere Netzgebühren"
+    titel: "Strom vom Nachbardach"
+    text: "Wir sind die Erneuerbare-Energie-Gemeinschaft für Bruck an der Glocknerstraße und den Pinzgauer Zentralraum. Was die PV-Anlagen unserer Mitglieder zu viel erzeugen, verbrauchen andere Mitglieder in der Region. Ihre bisherigen Verträge bleiben bestehen."
+    button_text: "Mitglied werden"
+    button_url: "/anmelden"
+    link_text: "Tarife ansehen"
+    link_url: "/aktuelle-tarife"
 
-# ── ZAHLEN & FAKTEN ───────────────────────────────────────────
-stats:
-    - zahl: "80+"
-      label: "Mitglieder"
-      sub: "und wachsend"
-    - zahl: "15+"
-      label: "Einspeiser"
-      sub: "PV & Wasserkraft"
-    - zahl: "100%"
-      label: "Ökostrom"
-      sub: "aus der Region"
-    - zahl: "28%"
-      label: "Ersparnis Netzgebühren"
-      sub: "für Mitglieder"
+eckpunkte:
+    - "Kein jährlicher Mitgliedsbeitrag"
+    - "Jederzeit kündbar"
+    - "Ihr Stromlieferant bleibt"
 
-# ── WIR UNTERSTÜTZEN SIE (Leistungs-Karten) ───────────────────
-leistungen:
-    - icon: "💡"
-      titel: "Beratung"
-      text: "Wir beraten Sie zu nachhaltigen Energielösungen, damit Sie Ihren Energiebedarf effizient decken und Kosten senken können."
-    - icon: "⚡"
-      titel: "Strombezug"
-      text: "Wenn Sie keine PV- oder Wasserkraftanlage haben, können Sie von der EEG grünen Strom beziehen und vom günstigen Stromtarif für Mitglieder profitieren."
-      link_text: "Tarifersparnis für Mitglieder"
-      link_url: "/aktuelle-tarife"
-    - icon: "☀️"
-      titel: "Einspeisung"
-      text: "Wenn PV-Anlagen Überschuss produzieren, wird dieser im Verein an Mitglieder mit Bedarf weitergeleitet."
+erzeuger:
+    titel: "Sie haben eine PV-Anlage"
+    text: "Ihr Überschuss geht an Mitglieder in der Region statt anonym ins Netz. Dafür erhalten Sie eine Vergütung nach dem Tarifblatt der EEG. Wer Strom aus einem Batteriespeicher einspeist, bekommt 2,5 ct/kWh Aufschlag."
+verbraucher:
+    titel: "Sie brauchen Strom"
+    text: "Sie beziehen Ökostrom aus der Region zum EEG-Preis. Weil der Strom das Tal nicht verlässt, zahlen Sie dafür weniger Netzgebühren."
+    vorteile:
+        - "Rund 28 % weniger Netzgebühren auf den EEG-Anteil [bestätigen]"
+        - "Keine Elektrizitätsabgabe auf den EEG-Anteil [bestätigen]"
+        - "Kein Erneuerbaren-Förderbeitrag auf den EEG-Anteil [bestätigen]"
+beides: "Beides zugleich geht auch: Jedes Mitglied kann Strom erzeugen und beziehen."
 
-# ── SO FUNKTIONIERT'S (nummerierte Schritte) ──────────────────
+# Werte aus dem Tarifblatt 2026 – bei Tarifänderung hier UND unter „Aktuelle Tarife" anpassen
+preise:
+    titel: "Unsere Preise sind kein Geheimnis"
+    bezug_label: "Sie beziehen Strom"
+    bezug_wert: "12,40–12,90 ct"
+    bezug_detail: "pro kWh netto, je nach Jahreszeit"
+    einspeisung_label: "Sie speisen ein"
+    einspeisung_wert: "9,90–11,80 ct"
+    einspeisung_detail: "pro kWh brutto für PV bis 50 kWp, je nach Größe und Jahreszeit"
+    stand: "Tarifblatt 2026, gültig ab 1. Jänner 2026"
+
+# Einzugsgebiet – Karte: themes/eeg-bruck/images/einzugsgebiet.svg
+gebiet:
+    titel: "Strom vom Nachbarn"
+    text: "Mitmachen kann, wessen Zählpunkt am Umspannwerk Bruck von Salzburg Netz angeschlossen ist. Das ist ungefähr der Raum von Taxenbach bis Niedernsill."
+    abfrage_text: "Ob Ihre Adresse dazugehört, zeigt die Nahebereichsabfrage von Salzburg Netz. Für uns zählt der regionale Nahebereich, also dasselbe Umspannwerk. Wer seine Zählpunktnummer eingibt, bekommt das genaueste Ergebnis."
+    abfrage_link_text: "Zur Nahebereichsabfrage von Salzburg Netz"
+    abfrage_url: "https://www.salzburgnetz.at/stromnetz/energiegemeinschaften/nahebereichsabfrage.html"
+    karte_alt: "Karte des Pinzgaus. Hervorgehoben sind Taxenbach, Bruck, Fusch, Zell am See, Kaprun, Piesendorf und Niedernsill."
+    karte_hinweis: "Ungefähre Darstellung nach Gemeindegrenzen. Verbindlich ist die Zuordnung durch Salzburg Netz. Gemeindegrenzen: Statistik Austria, CC BY 4.0."
+
+# Mitgliederzahl – einmal im Monat aktualisieren (Zahl UND Stand)
+mitglieder:
+    anzahl: "[Zahl]"
+    text: "Mitglieder teilen schon Strom in der Region"
+    stand: "[Monat Jahr]"
+
+schritte_titel: "So werden Sie Mitglied"
+schritte_einleitung: "Der Ablauf ist derselbe, ob Sie Strom einspeisen, beziehen oder beides."
 schritte:
-    - "Die Teilnahme ist freiwillig, der Vertrag mit dem bestehenden Energielieferanten bleibt aufrecht."
-    - "Produziert die PV-Anlage einer/eines Teilnehmer*in mehr als selbst verbraucht wird, wird der überschüssige Strom auf die anderen Teilnehmer*innen aufgeteilt."
-    - "Jede/Jeder Teilnehmer*in erhält künftig zwei Stromrechnungen: eine vom Stromlieferanten und eine von der Energiegemeinschaft."
-    - "Die Teilnehmer*innen erhalten eine Vergütung nach den vereinbarten Regeln der EEG; Konsument*innen beziehen Strom zum vereinbarten Preis."
-    - "Jede/Jeder kann Produzent*in und/oder Konsument*in sein."
-    - "Da der Strom regional verteilt wird, werden Netzgebühren gespart – auch beim Strompreis sind Einsparungen zu erwarten."
-vorteile:
-    - "Günstigere Netzgebühren (28% Ersparnis)"
-    - "Keine Elektrizitätsabgabe"
-    - "Kein Erneuerbaren-Förderbeitrag"
-    - "Günstiger EEG-Energiepreis"
-    - "Kein Mitgliedsbeitrag"
-    - "Jederzeit kündbar – keine Bindung"
-    - "100% regionaler Ökostrom"
+    - titel: "Anmelden"
+      text: "Sie melden sich per Formular oder E-Mail an und nennen uns Ihre Zählpunkte, für den Bezug, für die Einspeisung oder für beides. Beim Beitritt fällt eine einmalige Gebühr laut Tarifblatt an."
+    - titel: "Zuordnung"
+      text: "Die EEG meldet Ihre Zählpunkte bei Salzburg Netz an. Ihr Stromliefervertrag und, falls Sie einspeisen, Ihr Vertrag für den Überschuss laufen unverändert weiter."
+    - titel: "Teilen"
+      text: "Viertelstündlich wird gemessen: Der Strom, den Einspeiser gerade liefern, wird auf die Mitglieder verteilt, die gleichzeitig Strom brauchen. Was die Gemeinschaft nicht abnimmt oder nicht liefern kann, läuft wie bisher über Ihre Verträge."
+    - titel: "Abrechnen"
+      text: "Die EEG rechnet direkt mit Ihnen ab: Für bezogenen Strom erhalten Sie eine Rechnung, für eingespeisten eine Gutschrift. Rechnung bzw. Gutschrift Ihres bisherigen Vertragspartners kommen wie gewohnt dazu."
 
-# ── HÄUFIGE FRAGEN ────────────────────────────────────────────
+faq_titel: "Fragen, die uns oft gestellt werden"
 faq:
-    - frage: "Was ist die EEG Bruck an der Glocknerstraße und Pinzgauer Zentralraum?"
-      antwort: "Die EEG (Erneuerbare-Energie-Gemeinschaft) Bruck an der Glocknerstraße und Pinzgauer Zentralraum ist ein Verein für nachhaltigen Energieaustausch."
-    - frage: "Was kann ich von der EEG erwarten?"
-      antwort: "Die EEG ist ein Verein, der sich ohne Gewinnorientierung um den nachhaltigen Stromaustausch in der Region kümmert."
-    - frage: "Worin liegt der Vorteil für mich?"
-      antwort: "Der Stromüberschuss von PV- und Wasserkraftanlagen wird direkt an die Vereinsmitglieder übermittelt, wodurch es zu Kosteneinsparungen bei Strom- und Netzgebühren kommt."
+    - frage: "Muss ich meinen Stromlieferanten wechseln?"
+      antwort: "Nein. Die Teilnahme ist freiwillig und Ihr bestehender Vertrag bleibt aufrecht. Die EEG deckt nur den Teil Ihres Verbrauchs, der aus der Gemeinschaft kommt."
+    - frage: "Was kostet die Mitgliedschaft?"
+      antwort: "Beim Beitritt zahlen Sie eine einmalige Gebühr, gestaffelt nach Ihrer Jahresmenge. Einen jährlichen Mitgliedsbeitrag gibt es derzeit nicht. Die genauen Beträge stehen im Tarifblatt."
+      link_text: "Zum Tarifblatt"
+      link_url: "/aktuelle-tarife"
+    - frage: "Kann ich wieder austreten?"
+      antwort: "Ja, jederzeit. Es gibt keine Bindung."
+    - frage: "Gehört meine Adresse zum Gebiet der EEG?"
+      antwort: "Entscheidend ist, ob Ihr Zählpunkt am Umspannwerk Bruck hängt. Das prüfen Sie mit der Nahebereichsabfrage von Salzburg Netz. Im Zweifel klären wir es beim Beitritt mit dem Netzbetreiber."
+    - frage: "Wer steckt hinter der EEG?"
+      antwort: "Ein Verein aus der Region, der nicht gewinnorientiert arbeitet. Der Vorstand ist unten aufgeführt."
 
-# ── VORSTAND / TEAM ───────────────────────────────────────────
+vorstand_titel: "Der Vorstand"
 team:
     - name: "DI Johann Gratz"
       rolle: "Obmann"
-      tel: "+43 664 160 05 35"
     - name: "Josef Fürstaller"
-      rolle: "Obmann Stellvertreter"
-      tel: "+43 664 540 08 28"
-    - name: "Prof. Dr. Thomas Thurner"
-      rolle: "Schriftführer Stellvertreter"
-      tel: "+43 660 375 49 29"
+      rolle: "Obmann-Stellvertreter"
     - name: "Gotthard Dick"
       rolle: "Schriftführer"
-      tel: "+43 650 724 60 00"
+    - name: "Prof. Dr. Thomas Thurner"
+      rolle: "Schriftführer-Stellvertreter"
     - name: "Stefan Hörbiger"
       rolle: "Kassier"
-      tel: "+43 676 868 71 747"
     - name: "Caroline Magerl"
       rolle: "Vorstandsassistentin"
-      tel: "+43 664 502 50 53"
 
-# ── ABSCHLUSS-CTA ─────────────────────────────────────────────
-cta:
-    titel: "Machen Sie mit – für eine grünere Zukunft im Pinzgau"
-    text: "Profitieren Sie von regionalem Ökostrom, günstigeren Netzgebühren und einem engagierten Verein. Beitritt kostenlos, jederzeit kündbar."
-    button_text: "Jetzt Kontakt aufnehmen"
-    button_url: "/kontakt"
+kontakt_titel: "Fragen? Schreiben Sie uns."
+kontakt_mails:
+    - zweck: "Allgemeines und Beitritt"
+      mail: "info@eegbruckpinzgau.at"
+    - zweck: "Abrechnung"
+      mail: "kassa@eegbruckpinzgau.at"
 ---
-
-## Willkommen bei der EEG Bruck und Pinzgauer Zentralraum!
-
-Wir bieten Ihnen Beratung und Unterstützung in Bezug auf nachhaltige Energie. Wir sind
-spezialisiert auf die Bereiche Energieeffizienz und erneuerbare Energien sowie die
-Beratung bei Klimaschutz- und Energiepolitik. Wir widmen uns der Beratung von
-Unternehmen, Organisationen und Privatpersonen im Pinzgauer Zentralraum.
-
-Wir sind überzeugt, dass nachhaltiges Wirtschaften der Schlüssel zu einer besseren
-Zukunft ist und sind stets bemüht, unseren Mitgliedern die bestmögliche Lösung zu bieten.

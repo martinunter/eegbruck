@@ -1,124 +1,117 @@
 {% extends 'partials/base.html.twig' %}
 {% block content %}
 {% set h = page.header %}
+{% set b = base_url_absolute %}
 
-{# ── HERO ── #}
-<section class="hero">
-  <div class="container">
-    <div class="hero-inner">
-      <div class="hero-content">
-        <span class="hero-tag">{{ h.hero.tag }}</span>
-        <h1>{{ h.hero.titel }}</h1>
-        <p class="hero-subtitle">{{ h.hero.untertitel }}</p>
-        <div class="hero-ctas">
-          <a href="{{ base_url_absolute }}{{ h.hero.cta_url }}" class="btn btn-white">{{ h.hero.cta_text }}</a>
-          <a href="#leistungen" class="btn btn-outline" style="border-color:rgba(255,255,255,.5);color:#fff;">Mehr erfahren</a>
-        </div>
-        <div class="hero-badges">
-          {% for b in h.hero.badges %}<span class="hero-badge">{{ b }}</span>{% endfor %}
-        </div>
-      </div>
-      <div class="hero-visual">
-        <div class="hero-card">
-          <h3>Unsere Gemeinschaft</h3>
-          <div class="hero-stat-grid">
-            {% for s in h.stats|slice(0,4) %}
-            <div class="hero-stat"><span class="num">{{ s.zahl }}</span><span class="lbl">{{ s.label }}</span></div>
-            {% endfor %}
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<div class="ticker-wrap"><div class="ticker">
-  {% for b in h.hero.badges %}<span>{{ b }}</span>{% endfor %}
-  {% for b in h.hero.badges %}<span>{{ b }}</span>{% endfor %}
-</div></div>
-
-{# ── WILLKOMMEN (Fließtext) ── #}
-<section class="section"><div class="container"><div class="content-section" style="margin-bottom:0;">{{ content|raw }}</div></div></section>
-
-{# ── ZAHLEN ── #}
-<section class="section section-alt"><div class="container">
-  <span class="section-label">Zahlen & Fakten</span>
-  <div class="section-header"><h2>Unsere Gemeinschaft wächst stetig</h2></div>
-  <div class="stats-grid">
-    {% for s in h.stats %}
-    {% set suffix = s.zahl[-1:] in ['+', '%'] ? s.zahl[-1:] : '' %}
-    {% set count  = suffix ? s.zahl[:-1] : s.zahl %}
-    <div class="stat-card"><div class="num" data-count="{{ count }}" data-suffix="{{ suffix }}">{{ s.zahl }}</div><div class="label">{{ s.label }}</div><div class="sub">{{ s.sub }}</div></div>
-    {% endfor %}
-  </div>
-</div></section>
-
-{# ── WIR UNTERSTÜTZEN SIE ── #}
-<section class="section" id="leistungen"><div class="container">
-  <span class="section-label">Was wir bieten</span>
-  <div class="section-header"><h2>Wir unterstützen Sie</h2></div>
-  <div class="leistungen-grid">
-    {% for c in h.leistungen %}
-    <div class="leistung-card">
-      <div class="leistung-icon">{{ c.icon }}</div>
-      <h3>{{ c.titel }}</h3>
-      <p>{{ c.text }}</p>
-      {% if c.link_url %}<a href="{{ base_url_absolute }}{{ c.link_url }}">{{ c.link_text }} →</a>{% endif %}
-    </div>
-    {% endfor %}
-  </div>
-</div></section>
-
-{# ── SO FUNKTIONIERT'S ── #}
-<section class="section section-alt" id="so-funktionierts"><div class="container">
-  <div class="how-grid">
-    <div>
-      <span class="section-label">Einfach erklärt</span>
-      <h2 style="margin-bottom:2rem;">So funktioniert's</h2>
-      <ul class="how-steps">
-        {% for step in h.schritte %}
-        <li class="how-step"><div class="step-num">{{ loop.index }}</div><div class="step-content"><p>{{ step }}</p></div></li>
-        {% endfor %}
+<section class="e-hero">
+  <div class="e-wrap e-hero-inner">
+    <div class="e-hero-text">
+      <h1>{{ h.hero.titel }}</h1>
+      <p class="e-lead">{{ h.hero.text }}</p>
+      <p class="e-aktionen">
+        <a class="e-knopf" href="{{ b }}{{ h.hero.button_url }}">{{ h.hero.button_text }}</a>
+        <a class="e-link" href="{{ b }}{{ h.hero.link_url }}">{{ h.hero.link_text }}</a>
+      </p>
+      <ul class="e-eckpunkte">
+        {% for e in h.eckpunkte %}<li>{{ e }}</li>{% endfor %}
       </ul>
     </div>
-    <div class="how-visual">
-      <h4>Ihre Vorteile auf einen Blick</h4>
-      <ul>{% for v in h.vorteile %}<li>{{ v }}</li>{% endfor %}</ul>
+    <img class="e-hero-logo" src="{{ url('theme://images/eeg-logo-2023.png') }}" alt="Logo der EEG: eine Hand, die zur Sonne greift" width="250" height="237">
+  </div>
+</section>
+
+<section class="e-abschnitt e-abschnitt-linie">
+  <div class="e-wrap e-zwei">
+    <div>
+      <h2>{{ h.erzeuger.titel }}</h2>
+      <p>{{ h.erzeuger.text }}</p>
+    </div>
+    <div>
+      <h2>{{ h.verbraucher.titel }}</h2>
+      <p>{{ h.verbraucher.text }}</p>
+      <ul class="e-liste">
+        {% for v in h.verbraucher.vorteile %}<li>{{ v }}</li>{% endfor %}
+      </ul>
     </div>
   </div>
-</div></section>
+  <div class="e-wrap"><p class="e-beides">{{ h.beides }}</p></div>
+</section>
 
-{# ── FAQ ── #}
-<section class="section" id="faq"><div class="container">
-  <div class="section-header"><span class="section-label">Häufige Fragen</span><h2>Häufig gestellte Fragen</h2></div>
-  <div class="faq-list">
+<section class="e-preise" aria-labelledby="preise-titel">
+  <div class="e-wrap">
+    <h2 id="preise-titel">{{ h.preise.titel }}</h2>
+    <dl class="e-preis-paar">
+      <div>
+        <dt>{{ h.preise.bezug_label }}</dt>
+        <dd class="e-preis">{{ h.preise.bezug_wert }}</dd>
+        <dd>{{ h.preise.bezug_detail }}</dd>
+      </div>
+      <div>
+        <dt>{{ h.preise.einspeisung_label }}</dt>
+        <dd class="e-preis">{{ h.preise.einspeisung_wert }}</dd>
+        <dd>{{ h.preise.einspeisung_detail }}</dd>
+      </div>
+    </dl>
+    <p class="e-stand">{{ h.preise.stand }}. <a href="{{ b }}/aktuelle-tarife">Ganzes Tarifblatt</a></p>
+  </div>
+</section>
+
+<section class="e-abschnitt" id="gebiet" aria-labelledby="gebiet-titel">
+  <div class="e-wrap e-gebiet">
+    <div>
+      <h2 id="gebiet-titel">{{ h.gebiet.titel }}</h2>
+      <p>{{ h.gebiet.text }}</p>
+      {% if h.mitglieder.anzahl %}
+      <p class="e-zahl"><strong>{{ h.mitglieder.anzahl }}</strong> {{ h.mitglieder.text }}<span class="e-klein">Stand: {{ h.mitglieder.stand }}</span></p>
+      {% endif %}
+      <p>{{ h.gebiet.abfrage_text }}</p>
+      <p><a class="e-knopf" href="{{ h.gebiet.abfrage_url }}" rel="noopener" target="_blank">{{ h.gebiet.abfrage_link_text }}<span class="e-sr"> (öffnet in neuem Fenster)</span></a></p>
+    </div>
+    <figure class="e-karte">
+      <img src="{{ url('theme://images/einzugsgebiet.svg') }}" alt="{{ h.gebiet.karte_alt }}" width="1000" height="955" loading="lazy">
+      <figcaption>{{ h.gebiet.karte_hinweis }}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="e-abschnitt e-abschnitt-blau" id="ablauf">
+  <div class="e-wrap">
+    <h2>{{ h.schritte_titel }}</h2>
+    {% if h.schritte_einleitung %}<p>{{ h.schritte_einleitung }}</p>{% endif %}
+    <ol class="e-schritte">
+      {% for s in h.schritte %}
+      <li><h3>{{ s.titel }}</h3><p>{{ s.text }}</p></li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="e-abschnitt" id="fragen">
+  <div class="e-wrap e-schmal">
+    <h2>{{ h.faq_titel }}</h2>
     {% for f in h.faq %}
-    <div class="faq-item">
-      <button class="faq-question">{{ f.frage }}<span class="faq-icon">+</span></button>
-      <div class="faq-answer">{{ f.antwort }}</div>
-    </div>
+    <details class="e-frage">
+      <summary>{{ f.frage }}</summary>
+      <p>{{ f.antwort }}{% if f.link_url %} <a href="{{ b }}{{ f.link_url }}">{{ f.link_text }}</a>{% endif %}</p>
+    </details>
     {% endfor %}
   </div>
-</div></section>
+</section>
 
-{# ── TEAM ── #}
-<section class="section section-alt" id="team"><div class="container">
-  <div class="section-header"><span class="section-label">Vorstand</span><h2>Unser Team</h2></div>
-  <div class="team-grid">
-    {% for p in h.team %}
-    <div class="team-card">
-      <div class="team-avatar">{{ p.name|split(' ')|last|slice(0,1)|upper }}{{ p.name|split(' ')|first|slice(0,1)|upper }}</div>
-      <h4>{{ p.name }}</h4>
-      <p class="role">{{ p.rolle }}</p>
-      {% if p.tel %}<p class="tel"><a href="tel:{{ p.tel|replace({' ':''}) }}">{{ p.tel }}</a></p>{% endif %}
-    </div>
-    {% endfor %}
+<section class="e-abschnitt e-abschnitt-linie" id="vorstand">
+  <div class="e-wrap">
+    <h2>{{ h.vorstand_titel }}</h2>
+    <ul class="e-vorstand">
+      {% for p in h.team %}
+      <li><span class="e-name">{{ p.name }}</span><span class="e-rolle">{{ p.rolle }}</span></li>
+      {% endfor %}
+    </ul>
+    <h3 class="e-schluss">{{ h.kontakt_titel }}</h3>
+    <ul class="e-kontakte e-kontakte-reihe">
+      {% for c in h.kontakt_mails %}
+      <li><span class="e-rolle">{{ c.zweck }}</span><a class="e-mail" href="mailto:{{ c.mail }}">{{ c.mail }}</a></li>
+      {% endfor %}
+    </ul>
   </div>
-</div></section>
-
-{# ── ABSCHLUSS-CTA ── #}
-<section class="cta-section"><div class="container">
-  <h2>{{ h.cta.titel }}</h2>
-  <p>{{ h.cta.text }}</p>
-  <div><a href="{{ base_url_absolute }}{{ h.cta.button_url }}" class="btn btn-white">{{ h.cta.button_text }}</a></div>
-</div></section>
+</section>
 {% endblock %}

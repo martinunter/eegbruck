@@ -1,22 +1,26 @@
 {% extends 'partials/base.html.twig' %}
 {% block content %}
 {% set t = page.header.tarife %}
-<div class="page-hero"><div class="container">
-  <h1>{{ page.title }}</h1>
-  {% if page.header.untertitel %}<p>{{ page.header.untertitel }}</p>{% endif %}
-</div></div>
-
-<section class="section" style="padding-top:0;"><div class="container">
-  <div class="tarife-table-wrap">
-    <table>
-      <thead><tr>{% for col in t.spalten %}<th>{{ col }}</th>{% endfor %}</tr></thead>
-      <tbody>
-        {% for row in t.zeilen %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}
-      </tbody>
-    </table>
+<section class="e-seitenkopf">
+  <div class="e-wrap">
+    <h1>{{ page.title }}</h1>
+    {% if page.header.untertitel %}<p class="e-lead">{{ page.header.untertitel }}</p>{% endif %}
   </div>
-  {% if t.hinweis %}<p class="tarife-note">{{ t.hinweis }}</p>{% endif %}
-</div></section>
-
-<div class="content-section">{{ content|raw }}</div>
+</section>
+<section class="e-abschnitt e-abschnitt-oben">
+  <div class="e-wrap">
+    {% if t.spalten %}
+    <div class="e-tabelle-wrap">
+      <table class="e-tabelle">
+        <thead><tr>{% for col in t.spalten %}<th scope="col">{{ col }}</th>{% endfor %}</tr></thead>
+        <tbody>
+          {% for row in t.zeilen %}<tr>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% if t.hinweis %}<p class="e-stand">{{ t.hinweis }}</p>{% endif %}
+    {% endif %}
+    <div class="e-text">{{ content|raw }}</div>
+  </div>
+</section>
 {% endblock %}
