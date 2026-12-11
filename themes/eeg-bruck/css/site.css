@@ -225,3 +225,4 @@ body.e {
 .e-band { margin: 0; }
 .e-band img { display: block; width: 100%; height: clamp(8rem, 15vw, 13rem); object-fit: cover; object-position: 50% 60%; }
 .e-foto { display: block; width: 100%; height: clamp(8rem, 14vw, 11rem); object-fit: cover; object-position: 50% 55%; margin-bottom: 1.5rem; }
+.e-foto-haus { object-position: 50% 42%; }

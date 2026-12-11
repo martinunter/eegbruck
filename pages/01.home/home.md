@@ -19,6 +19,7 @@ hero:
 fotos:
     landschaft_alt: "Abendhimmel mit orange leuchtenden Wolken über dem Pinzgauer Tal"
     pv_alt: "Photovoltaikmodul auf einem Schindeldach, im Hintergrund verschneite Berge"
+    haus_alt: "Holzhaus am Hang im Gegenlicht der tiefstehenden Sonne, dahinter Berge"
     blume_alt: "Pusteblume im Gegenlicht der Sonne"
 
 eckpunkte:
