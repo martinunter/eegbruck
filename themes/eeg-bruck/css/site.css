@@ -36,6 +36,8 @@ body.e {
 .e img { max-width: 100%; height: auto; }
 .e a { color: var(--fluss); text-underline-offset: .18em; text-decoration-thickness: 1px; }
 .e a:hover { text-decoration-thickness: 2px; }
+.e-skip { position: absolute; left: .5rem; top: -4rem; z-index: 100; background: var(--sonne); color: var(--wald); padding: .6rem 1rem; font-weight: 700; }
+.e-skip:focus { top: .5rem; }
 .e :focus-visible { outline: 3px solid var(--glut); outline-offset: 3px; }
 
 :where(.e) :where(h1, h2, h3) { margin: 0; line-height: 1.1; letter-spacing: -.015em; }
@@ -104,7 +106,7 @@ body.e {
   position: absolute; top: 0; left: 0;
   width: 2.75rem; height: 2.75rem; border-radius: 50%;
   display: grid; place-items: center;
-  background: var(--himmel); color: #fff; font-weight: 800; font-size: 1.25rem;
+  background: var(--himmel); color: var(--wald); font-weight: 800; font-size: 1.25rem;
 }
 .e-schritte li:not(:last-child)::after {   /* Verbindungslinie zum nächsten Schritt */
   content: ""; position: absolute; top: 1.375rem; left: 3.25rem; right: -1.5rem;

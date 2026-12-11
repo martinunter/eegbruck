@@ -5,9 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% if page.title and not page.home %}{{ page.title }} – {% endif %}EEG Bruck & Pinzgauer Zentralraum</title>
-  <meta name="description" content="{{ site.metadata.description }}">
+  {% set desc = page.header.description ?: site.metadata.description %}
+  <meta name="description" content="{{ desc }}">
+  <link rel="canonical" href="{{ page.url(true, true) }}">
   <meta property="og:title" content="{{ page.home ? 'EEG Bruck & Pinzgauer Zentralraum' : page.title ~ ' – EEG Bruck & Pinzgauer Zentralraum' }}">
-  <meta property="og:description" content="{{ site.metadata.description }}">
+  <meta property="og:description" content="{{ desc }}">
+  <meta property="og:url" content="{{ page.url(true, true) }}">
   <meta property="og:type" content="website">
   {% if page.header.metadata.robots %}<meta name="robots" content="{{ page.header.metadata.robots }}">{% endif %}
   <link rel="icon" href="{{ url('theme://images/eeg-logo-2023.png') }}">
@@ -16,8 +19,9 @@
   <link rel="stylesheet" href="{{ url('theme://css/site.css') }}">
 </head>
 <body class="e">
+<a class="e-skip" href="#inhalt">Zum Inhalt springen</a>
 {% include 'partials/header.html.twig' %}
-<main>
+<main id="inhalt" tabindex="-1">
 {% block content %}{% endblock %}
 </main>
 {% include 'partials/footer.html.twig' %}
