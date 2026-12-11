@@ -8,8 +8,10 @@
     </a>
     <nav aria-label="Hauptnavigation">
       <ul class="e-nav">
+        <li><a href="{{ b }}/"{% if page.home %} aria-current="page"{% endif %}>Home</a></li>
         <li><a href="{{ b }}/leistungen"{% if r starts with '/leistungen' %} aria-current="page"{% endif %}>So funktioniert's</a></li>
         <li><a href="{{ b }}/aktuelle-tarife"{% if r starts with '/aktuelle-tarife' %} aria-current="page"{% endif %}>Tarife</a></li>
+        <li><a href="{{ b }}/faq"{% if r starts with '/faq' %} aria-current="page"{% endif %}>FAQ</a></li>
         <li><a href="{{ b }}/aktuelles"{% if r starts with '/aktuelles' %} aria-current="page"{% endif %}>Aktuelles</a></li>
         <li><a href="{{ b }}/kontakt"{% if r starts with '/kontakt' %} aria-current="page"{% endif %}>Kontakt</a></li>
         <li><a href="{{ b }}/anmelden" class="e-nav-cta"{% if r starts with '/anmelden' %} aria-current="page"{% endif %}>Mitglied werden</a></li>

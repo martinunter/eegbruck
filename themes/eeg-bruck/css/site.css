@@ -116,7 +116,7 @@ body.e {
 .e-schritte p { font-size: 1rem; }
 
 /* ── Fragen ── */
-.e-schmal { max-width: calc(var(--text-breite) + 3rem); }
+.e-schmal > * { max-width: var(--text-breite); }   /* Textspalte linksbündig mit der Überschrift */
 .e-frage { border-top: 1px solid #cfdde6; }
 .e-frage:last-of-type { border-bottom: 1px solid #cfdde6; }
 .e-frage summary { cursor: pointer; padding: 1rem 0; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }

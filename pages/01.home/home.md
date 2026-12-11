@@ -20,7 +20,6 @@ fotos:
     landschaft_alt: "Abendhimmel mit orange leuchtenden Wolken über dem Pinzgauer Tal"
     pv_alt: "Photovoltaikmodul auf einem Schindeldach, im Hintergrund verschneite Berge"
     haus_alt: "Holzhaus am Hang im Gegenlicht der tiefstehenden Sonne, dahinter Berge"
-    blume_alt: "Pusteblume im Gegenlicht der Sonne"
 
 eckpunkte:
     - "Kein jährlicher Mitgliedsbeitrag"
@@ -83,21 +82,6 @@ schritte:
       text: "Viertelstündlich wird gemessen: Der Strom, den Einspeiser gerade liefern, wird auf die Mitglieder verteilt, die gleichzeitig Strom brauchen. Was die Gemeinschaft nicht abnimmt oder nicht liefern kann, läuft wie bisher über Ihre Verträge."
     - titel: "Abrechnen"
       text: "Die EEG rechnet direkt mit Ihnen ab: Für bezogenen Strom erhalten Sie eine Rechnung, für eingespeisten eine Gutschrift. Rechnung bzw. Gutschrift Ihres bisherigen Vertragspartners kommen wie gewohnt dazu."
-
-faq_titel: "Fragen, die uns oft gestellt werden"
-faq:
-    - frage: "Muss ich meinen Stromlieferanten wechseln?"
-      antwort: "Nein. Die Teilnahme ist freiwillig und Ihr bestehender Vertrag bleibt aufrecht. Die EEG deckt nur den Teil Ihres Verbrauchs, der aus der Gemeinschaft kommt."
-    - frage: "Was kostet die Mitgliedschaft?"
-      antwort: "Beim Beitritt zahlen Sie eine einmalige Gebühr, gestaffelt nach Ihrer Jahresmenge. Einen jährlichen Mitgliedsbeitrag gibt es derzeit nicht. Die genauen Beträge stehen im Tarifblatt."
-      link_text: "Zum Tarifblatt"
-      link_url: "/aktuelle-tarife"
-    - frage: "Kann ich wieder austreten?"
-      antwort: "Ja, jederzeit. Es gibt keine Bindung."
-    - frage: "Gehört meine Adresse zum Gebiet der EEG?"
-      antwort: "Entscheidend ist, ob Ihr Zählpunkt am Umspannwerk Pinzgau hängt. Das prüfen Sie mit der Nahebereichsabfrage von Salzburg Netz: Die Regional-ID in der Antwort muss 47615830 lauten. Im Zweifel klären wir es beim Beitritt mit dem Netzbetreiber."
-    - frage: "Wer steckt hinter der EEG?"
-      antwort: "Ein Verein aus der Region, der nicht gewinnorientiert arbeitet. Der Vorstand ist unten aufgeführt."
 
 vorstand_titel: "Der Vorstand"
 team:
