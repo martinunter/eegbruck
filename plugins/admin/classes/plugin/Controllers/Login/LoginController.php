@@ -12,7 +12,6 @@ namespace Grav\Plugin\Admin\Controllers\Login;
 use Grav\Common\Debugger;
 use Grav\Common\Grav;
 use Grav\Common\Page\Pages;
-use Grav\Common\Uri;
 use Grav\Common\User\Interfaces\UserCollectionInterface;
 use Grav\Common\User\Interfaces\UserInterface;
 use Grav\Common\Utils;
@@ -21,6 +20,7 @@ use Grav\Framework\RequestHandler\Exception\RequestException;
 use Grav\Plugin\Admin\Admin;
 use Grav\Plugin\Admin\Controllers\AdminController;
 use Grav\Plugin\Email\Email;
+use Grav\Plugin\Login\Email as LoginEmail;
 use Grav\Plugin\Login\Login;
 use Psr\Http\Message\ResponseInterface;
 use RobThree\Auth\TwoFactorAuthException;
@@ -146,21 +146,12 @@ class LoginController extends AdminController
         $config = $this->getConfig();
 
         $userKey = (string)($credentials['username'] ?? '');
-        // Pseudonymization of the IP.
-        $ipKey = sha1(Uri::ip() . $config->get('security.salt'));
 
-        $rateLimiter = $login->getRateLimiter('login_attempts');
-
-        // Check if the current IP has been used in failed login attempts.
-        $attempts = count($rateLimiter->getAttempts($ipKey, 'ip'));
-
-        $rateLimiter->registerRateLimitedAction($ipKey, 'ip')->registerRateLimitedAction($userKey);
-
-        // Check rate limit for both IP and user, but allow each IP a single try even if user is already rate limited.
-        if ($rateLimiter->isRateLimited($ipKey, 'ip') || ($attempts && $rateLimiter->isRateLimited($userKey))) {
+        // Same IP + username check the frontend and API logins use.
+        if ($interval = $login->checkLoginRateLimit($userKey)) {
             Admin::DEBUG && Admin::addDebugMessage('Admin login: rate limit, redirecting', $credentials);
 
-            $this->setMessage($this->translate('PLUGIN_LOGIN.TOO_MANY_LOGIN_ATTEMPTS', $rateLimiter->getInterval()), 'error');
+            $this->setMessage($this->translate('PLUGIN_LOGIN.TOO_MANY_LOGIN_ATTEMPTS_RETRY', $interval), 'error');
 
             $this->form->reset();
 
@@ -186,7 +177,7 @@ class LoginController extends AdminController
         $redirect = (string)$this->getRequest()->getUri();
 
         if ($user->authenticated) {
-            $rateLimiter->resetRateLimit($ipKey, 'ip')->resetRateLimit($userKey);
+            $login->resetLoginRateLimit($userKey);
             if ($user->authorized) {
                 $event->defMessage('PLUGIN_ADMIN.LOGIN_LOGGED_IN', 'info');
             }
@@ -263,6 +254,23 @@ class LoginController extends AdminController
         }
 
 
+        $username = (string)$user->get('username');
+
+        // Rate-limit 2FA verification attempts so a stolen password cannot be
+        // paired with brute-forcing the 6-digit code. (GHSA-9j6w-2q6c-q3q8)
+        $rateLimiter = $login->getRateLimiter('twofa_attempts');
+        if ($rateLimiter->isRateLimited($username)) {
+            Admin::DEBUG && Admin::addDebugMessage('Admin login: too many 2FA attempts, log out!');
+
+            $login->logout(['admin' => true]);
+
+            $this->grav['session']->setFlashCookieObject(Admin::TMP_COOKIE_NAME, ['message' => $this->translate('PLUGIN_LOGIN.TOO_MANY_2FA_ATTEMPTS', $rateLimiter->getInterval()), 'status' => 'error']);
+
+            $this->form->reset();
+
+            return $this->createRedirectResponse((string)$this->getRequest()->getUri());
+        }
+
         $post = $this->getPost();
         $data = $post['data'] ?? [];
 
@@ -291,6 +299,8 @@ class LoginController extends AdminController
         if (null === $twoFa || !$user->authenticated || (!$twofa_valid && !$yubikey_valid) ) {
             Admin::DEBUG && Admin::addDebugMessage('Admin login: 2FA check failed, log out!');
 
+            $rateLimiter->registerRateLimitedAction($username);
+
             // Failed 2FA auth, logout and redirect to the current page.
             $login->logout(['admin' => true]);
 
@@ -302,6 +312,7 @@ class LoginController extends AdminController
         }
 
         // Successful 2FA, authorize user and redirect.
+        $rateLimiter->resetRateLimit($username);
         Grav::instance()['user']->authorized = true;
 
         Admin::DEBUG && Admin::addDebugMessage('Admin login: 2FA check succeeded, authorize user and redirect');
@@ -416,46 +427,10 @@ class LoginController extends AdminController
         $email = $this->getEmail();
 
         $current = (string)$this->getRequest()->getUri();
-
-        $search = isset($data['username']) ? strip_tags($data['username']) : '';
-        $user = !empty($search) ? $users->load($search) : null;
-        $username = $user->username ?? null;
-        $to = $user->email ?? null;
-
-        // Only send email to users which are enabled and have an email address.
-        if (null === $user || $user->state !== 'enabled' || !$to) {
-            Admin::DEBUG && Admin::addDebugMessage(sprintf('Failed sending email: %s <%s> was not found or is blocked', $search, $to ?? 'N/A'));
-
-            $this->form->reset();
-
-            $this->setMessage($this->translate('PLUGIN_ADMIN.FORGOT_INSTRUCTIONS_SENT_VIA_EMAIL'));
-
-            return $this->createRedirectResponse($current);
-        }
-
         $config = $this->getConfig();
 
-        // Check rate limit for the user.
-        $rateLimiter = $login->getRateLimiter('pw_resets');
-        $rateLimiter->registerRateLimitedAction($username);
-        if ($rateLimiter->isRateLimited($username)) {
-            Admin::DEBUG && Admin::addDebugMessage(sprintf('Failed sending email: user %s <%s> is rate limited', $search, $to));
-
-            $this->form->reset();
-
-            $interval = $config->get('plugins.login.max_pw_resets_interval', 2);
-
-            $this->setMessage($this->translate('PLUGIN_LOGIN.FORGOT_CANNOT_RESET_IT_IS_BLOCKED', $to, $interval), 'error');
-
-            return $this->createRedirectResponse($current);
-        }
-
-        $token  = md5(uniqid(mt_rand(), true));
-        $expire = time() + 3600; // 1 hour
-
-        $user->set('reset', $token . '::' . $expire);
-        $user->save();
-
+        // A site that can't send email says so whoever is asked for, so this
+        // message can't tell anyone whether an account exists.
         $from = $config->get('plugins.email.from');
         if (empty($from)) {
             Admin::DEBUG && Admin::addDebugMessage('Failed sending email: from address is not configured in email plugin');
@@ -466,6 +441,45 @@ class LoginController extends AdminController
 
             return $this->createRedirectResponse($current);
         }
+
+        // With Require Trusted Host on and neither Site Host nor Custom Base URL
+        // set, the reset link could only be built from the request Host. Refuse,
+        // the same as the Login plugin's own reset form, and answer the same way
+        // a sent email does so the form can't be used to find accounts.
+        if ($config->get('plugins.login.require_trusted_host', false) && !LoginEmail::isTrustedHostConfigured()) {
+            $this->grav['log']->error('admin: password reset email refused because require_trusted_host is enabled but neither plugins.login.site_host nor system.custom_base_url is set.');
+
+            return $this->forgotAnswered();
+        }
+
+        $search = isset($data['username']) ? strip_tags($data['username']) : '';
+        $user = !empty($search) ? $users->load($search) : null;
+        $username = $user->username ?? null;
+        $to = $user->email ?? null;
+
+        // Only send email to users which are enabled and have an email address.
+        // Every answer that doesn't send is the one a sent email gets (same
+        // message, same page), so the form can't be used to find accounts.
+        if (null === $user || $user->state !== 'enabled' || !$to) {
+            Admin::DEBUG && Admin::addDebugMessage(sprintf('Failed sending email: %s <%s> was not found or is blocked', $search, $to ?? 'N/A'));
+
+            return $this->forgotAnswered();
+        }
+
+        // Check rate limit for the user.
+        $rateLimiter = $login->getRateLimiter('pw_resets');
+        $rateLimiter->registerRateLimitedAction($username);
+        if ($rateLimiter->isRateLimited($username)) {
+            Admin::DEBUG && Admin::addDebugMessage(sprintf('Failed sending email: user %s <%s> is rate limited', $search, $to));
+
+            return $this->forgotAnswered();
+        }
+
+        $token  = md5(uniqid(mt_rand(), true));
+        $expire = time() + 3600; // 1 hour
+
+        $user->set('reset', $token . '::' . $expire);
+        $user->save();
 
         // Do not trust username from the request.
         $fullname = $user->fullname ?: $username;
@@ -497,7 +511,6 @@ class LoginController extends AdminController
                 throw new \RuntimeException('Sending email failed');
             }
 
-            $this->setMessage($this->translate('PLUGIN_ADMIN.FORGOT_INSTRUCTIONS_SENT_VIA_EMAIL'));
         } catch (\Exception $e) {
             $rateLimiter->resetRateLimit($username);
 
@@ -512,7 +525,19 @@ class LoginController extends AdminController
             return $this->createRedirectResponse('/forgot');
         }
 
+        return $this->forgotAnswered();
+    }
+
+    /**
+     * What every forgot-password request that isn't a site fault gets: the
+     * "instructions sent" message and the login page, whether the account
+     * exists, is blocked, is rate limited, or was really sent an email.
+     */
+    private function forgotAnswered(): ResponseInterface
+    {
         $this->form->reset();
+
+        $this->setMessage($this->translate('PLUGIN_ADMIN.FORGOT_INSTRUCTIONS_SENT_VIA_EMAIL'));
 
         return $this->createRedirectResponse('/login');
     }

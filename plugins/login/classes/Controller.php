@@ -17,7 +17,6 @@ use Grav\Common\Page\Pages;
 use Grav\Common\Uri;
 use Grav\Common\User\Interfaces\UserCollectionInterface;
 use Grav\Common\User\Interfaces\UserInterface;
-use Grav\Common\Utils;
 use Grav\Plugin\Email\Utils as EmailUtils;
 use Grav\Plugin\Form\Forms;
 use Grav\Plugin\Login\Events\UserLoginEvent;
@@ -104,11 +103,16 @@ class Controller
         try {
             $success = $this->{$method}();
         } catch (\RuntimeException $e) {
-            $messages->add($e->getMessage(), 'error');
+            // Messages are printed as HTML, and some carry text a user chose (a username, a parser error).
+            $messages->add(htmlspecialchars($e->getMessage(), ENT_QUOTES | ENT_HTML5, 'UTF-8'), 'error');
             $this->grav['log']->error('plugin.login: '. $e->getMessage());
         }
 
-        if (!$this->redirect && $redirect) {
+        // Never honor a client-supplied `_redirect` that points off-site. This
+        // closes the open-redirect across every login task (e.g. `twofa_cancel`,
+        // which returns without setting its own redirect), not just the one that
+        // was reported. Server-side redirects set by a task are unaffected.
+        if (!$this->redirect && $redirect && !Uri::isExternal($redirect)) {
             $this->setRedirect($redirect, 303);
         }
 
@@ -131,11 +135,10 @@ class Controller
         // Remove login nonce from the form.
         $form = array_diff_key($this->post, ['login-form-nonce' => true]);
 
-        // Is twofa enabled?
-        $twofa = $this->grav['config']->get('plugins.login.twofa_enabled', false);
-
-        // Fire Login process.
-        $event = $this->login->login($form, ['rate_limit' => true, 'remember_me' => true, 'twofa' => $twofa], ['return_event' => true]);
+        // An account that has set up two-factor is always asked for its code.
+        // `plugins.login.twofa_enabled` only decides whether the profile page
+        // offers the setup, the same rule the API sign-in follows.
+        $event = $this->login->login($form, ['rate_limit' => true, 'remember_me' => true, 'twofa' => true], ['return_event' => true]);
         $user = $event->getUser();
 
         $login_redirect = $this->login->getRoute('after_login');
@@ -186,17 +189,32 @@ class Controller
 
         /** @var Message $messages */
         $messages = $this->grav['messages'];
-        if (!$config->get('plugins.login.twofa_enabled', false)) {
-            $messages->add($t->translate('PLUGIN_LOGIN.2FA_FAILED'),  'error');
-
-            return true;
-        }
 
         $twoFa = $this->login->twoFactorAuth();
         $user = $this->grav['user'];
 
         $code = $this->post['2fa_code'] ?? null;
         $secret = $user->twofa_secret ?? null;
+        $username = (string)$user->get('username');
+
+        // Cap wrong codes. This uses its own counter, not login_attempts: that
+        // one is cleared as soon as the password verifies, and re-doing the
+        // password to obtain a fresh challenge is exactly what an attacker
+        // guessing the code does on every cycle (GHSA-9j6w-2q6c-q3q8).
+        // The attempt is counted before the code is checked, so codes sent at the same
+        // moment can't all get past the limit; a right code clears the count again.
+        $rateLimiter = $this->login->getRateLimiter('twofa_attempts');
+        if (!$rateLimiter->attempt($username)) {
+            $messages->add($t->translate(['PLUGIN_LOGIN.TOO_MANY_2FA_ATTEMPTS', $rateLimiter->getInterval()]), 'error');
+
+            $user->authenticated = false;
+            $user->authorized = false;
+            $this->grav['session']->invalidate()->start();
+
+            $this->setRedirect($this->login->getRoute('login') ?? '/', 303);
+
+            return true;
+        }
 
         $eventOptions = [
             'credentials' => ['username' => $user->get('username')],
@@ -228,6 +246,7 @@ class Controller
                 );
             }
         } else {
+            $rateLimiter->resetRateLimit($username);
 
             $event->setStatus(UserLoginEvent::AUTHENTICATION_SUCCESS | UserLoginEvent::AUTHORIZATION_CHALLENGE);
             $event->setMessage($t->translate('PLUGIN_LOGIN.LOGIN_SUCCESSFUL'),  'info');
@@ -269,11 +288,6 @@ class Controller
 
         /** @var Message $messages */
         $messages = $this->grav['messages'];
-        if (!$config->get('plugins.login.twofa_enabled', false)) {
-            $messages->add($t->translate('PLUGIN_LOGIN.2FA_FAILED'),  'error');
-
-            return true;
-        }
 
         $user = $this->grav['user'];
         $eventOptions = [
@@ -351,6 +365,20 @@ class Controller
         /** @var Language $language */
         $language = $this->grav['language'];
         $messages = $this->grav['messages'];
+
+        // When the admin has opted into requiring a trusted host, refuse to
+        // generate a reset link from the request Host while no canonical host
+        // is configured. This fails closed at the exact point the spoofable
+        // link would be created (GHSA-46jp-rc59-w2gc). The message is
+        // deliberately generic so an unauthenticated requester learns nothing
+        // about account existence or the site's configuration.
+        if ($config->get('plugins.login.require_trusted_host', false) && !Email::isTrustedHostConfigured()) {
+            $this->grav['log']->error('login: password reset refused because require_trusted_host is enabled but neither plugins.login.site_host nor system.custom_base_url is set.');
+            $messages->add($language->translate('PLUGIN_LOGIN.FORGOT_TEMPORARILY_UNAVAILABLE'), 'error');
+            $this->setRedirect($this->login->getRoute('forgot') ?? '/');
+
+            return true;
+        }
 
         /** @var UserCollectionInterface $users */
         $users = $this->grav['accounts'];
@@ -449,14 +477,13 @@ class Controller
             return true;
         }
 
-        if (!isset($this->grav['Email']) || !$config->get('plugins.email.from')) {
+        // The same check that lets the login page count Login by link as a login option.
+        if (!$this->login->isMagicLinkAvailable()) {
             $messages->add($language->translate('PLUGIN_LOGIN.MAGIC_LINK_EMAIL_NOT_CONFIGURED'), 'error');
             $this->setRedirect($this->login->getRoute('magic') ?? '/');
             return true;
         }
 
-        /** @var UserCollectionInterface $users */
-        $users = $this->grav['accounts'];
         $email = $data['email'] ?? '';
 
         // Sanitize $email
@@ -478,7 +505,7 @@ class Controller
             return true;
         }
 
-        $matchedUsers = $this->findUsersByEmail($users, $email);
+        $matchedUsers = $this->findUsersByEmail($email);
         if (count($matchedUsers) > 1) {
             $this->grav['log']->warning(sprintf(
                 'plugin.login: magic-link request blocked: duplicate email "%s" matches users [%s]',
@@ -544,11 +571,12 @@ class Controller
     }
 
     /**
-     * Find all users matching email, across legacy and flex collections.
+     * Find all users matching email, across legacy and flex collections
+     * (Login::getAccounts()).
      *
      * @return array<string,UserInterface> Keyed by username.
      */
-    private function findUsersByEmail(UserCollectionInterface $users, string $email): array
+    private function findUsersByEmail(string $email): array
     {
         $needle = mb_strtolower(trim($email));
         if ($needle === '') {
@@ -556,42 +584,7 @@ class Controller
         }
 
         $matches = [];
-
-        // Flex collections/indexes are iterable; this catches modern installs efficiently.
-        if (is_iterable($users)) {
-            foreach ($users as $candidate) {
-                if (!$candidate instanceof UserInterface || !$candidate->exists()) {
-                    continue;
-                }
-
-                $candidateEmail = mb_strtolower((string)$candidate->get('email'));
-                if ($candidateEmail !== '' && $candidateEmail === $needle) {
-                    $matches[(string)$candidate->get('username')] = $candidate;
-                }
-            }
-
-            return $matches;
-        }
-
-        // Legacy DataUser collection is not iterable; scan account files and load users.
-        $locator = $this->grav['locator'];
-        $accountDir = $locator->findResource('account://');
-        if (!is_string($accountDir)) {
-            return [];
-        }
-
-        $files = array_diff(scandir($accountDir) ?: [], ['.', '..']);
-        foreach ($files as $file) {
-            if (!Utils::endsWith($file, YAML_EXT)) {
-                continue;
-            }
-
-            $username = trim(Utils::pathinfo($file, PATHINFO_FILENAME));
-            $candidate = $users->load($username);
-            if (!$candidate->exists()) {
-                continue;
-            }
-
+        foreach ($this->login->getAccounts() as $candidate) {
             $candidateEmail = mb_strtolower((string)$candidate->get('email'));
             if ($candidateEmail !== '' && $candidateEmail === $needle) {
                 $matches[(string)$candidate->get('username')] = $candidate;
@@ -689,14 +682,31 @@ class Controller
             $users = $this->grav['accounts'];
 
             $username = $data['username'] ?? null;
-            $user = !empty($username) ? $users->find($username) : null;
+            // A NUL byte gets the invalid link answer: PHP 8.6 file functions throw on one.
+            $user = !empty($username) && strpos((string)$username, "\0") === false ? $users->find($username) : null;
             $password = $data['password'] ?? null;
             $token = $data['token'] ?? null;
+
+            // The `pw_resets` limiter above only covers asking for a reset
+            // email. Token submission is the endpoint an attacker would
+            // actually hammer, so it gets its own counter, incremented on
+            // failed attempts only (GHSA-x239-6jqx-5hjh).
+            $rateLimiter = $this->login->getRateLimiter('token_attempts');
+            $userKey = (string)($username ?? '');
+
+            if ($rateLimiter->isRateLimited($userKey)) {
+                $messages->add($language->translate('PLUGIN_LOGIN.RESET_INVALID_LINK'), 'error');
+                $this->grav->redirectLangSafe($this->login->getRoute('forgot') ?? '/');
+
+                return true;
+            }
 
             if ($user && !empty($user->reset) && $user->exists()) {
                 [$good_token, $expire] = explode('::', $user->reset);
 
-                if ($good_token === $token) {
+                // Constant-time: a plain === leaks how many leading characters
+                // of the token were right through its early exit.
+                if (hash_equals($good_token, (string)$token)) {
                     if (time() > $expire) {
                         $messages->add($language->translate('PLUGIN_LOGIN.RESET_LINK_EXPIRED'), 'error');
                         $this->grav->redirectLangSafe($this->login->getRoute('forgot') ?? '/');
@@ -706,6 +716,8 @@ class Controller
 
                     unset($user->hashed_password, $user->reset);
                     $user->password = $password;
+                    // Whoever knew the old password is signed out everywhere.
+                    $this->login->endOtherSessions($user);
                     $user->save();
 
                     $messages->add($language->translate('PLUGIN_LOGIN.RESET_PASSWORD_RESET'), 'info');
@@ -714,6 +726,8 @@ class Controller
                     return true;
                 }
             }
+
+            $rateLimiter->registerRateLimitedAction($userKey);
 
             $messages->add($language->translate('PLUGIN_LOGIN.RESET_INVALID_LINK'), 'error');
             $this->grav->redirectLangSafe($this->login->getRoute('forgot') ?? '/');
@@ -736,39 +750,214 @@ class Controller
     }
 
     /**
-     * @param null $secret
+     * [login.regenerate2FASecret] A new 2FA secret and its QR code, for the
+     * profile page's 2FA panel: "Enable 2FA", and "Regenerate" with 2FA on.
+     * The secret is saved with 2FA off: it goes on only once a code from it
+     * checks out (login.twofaEnable), so an account is never switched on with
+     * a secret the person's app doesn't hold.
+     *
      * @return bool
      */
     public function taskRegenerate2FASecret()
     {
-        try {
-            /** @var UserInterface $user */
-            $user = $this->grav['user'];
-
-            if ($user->exists()) {
-                /** @var TwoFactorAuth $twoFa */
-                $twoFa = $this->grav['login']->twoFactorAuth();
-                $secret = $twoFa->createSecret();
-                $image = $twoFa->getQrImageData($user->username, $secret);
-
-                // Change secret in the session.
-                $user->twofa_secret = $secret;
-
-                // Save secret into the user file.
-                $user->save();
-
-                $json_response = ['status' => 'success', 'image' => $image, 'secret' => trim(preg_replace('|(\w{4})|', '\\1 ', $secret))];
-            } else {
-                $json_response = ['status' => 'error', 'message' => 'user does not exist'];
+        $this->twoFactorTask(function (UserInterface $user) {
+            // Replacing an active second factor takes a current code, so a
+            // signed-in session alone can't swap in a secret of its own (or,
+            // since a new secret turns 2FA off, drop it). First-time setup
+            // needs none.
+            if ($this->login->hasActiveTwoFactor($user)) {
+                $error = $this->login->twoFactorCodeError($user, $this->post['twofa_code'] ?? null);
+                if ($error !== null) {
+                    return ['status' => 'error', 'message' => $error];
+                }
             }
+
+            /** @var TwoFactorAuth $twoFa */
+            $twoFa = $this->login->twoFactorAuth();
+            $secret = $twoFa->createSecret();
+
+            $user->set('twofa_secret', $secret);
+            $user->set('twofa_enabled', false);
+            $user->save();
+
+            return [
+                'status' => 'success',
+                'image' => $twoFa->getQrImageData($user->username, $secret),
+                'secret' => trim(chunk_split($secret, 4, ' ')),
+            ];
+        });
+
+        return true;
+    }
+
+    /**
+     * [login.twofaEnable] "Verify & Enable": turn 2FA on once a code from the
+     * app checks out against the saved secret.
+     *
+     * @return bool
+     */
+    public function taskTwofaEnable()
+    {
+        $this->twoFactorTask(function (UserInterface $user) {
+            $language = $this->grav['language'];
+
+            if ($this->login->hasActiveTwoFactor($user)) {
+                return ['status' => 'success', 'message' => $language->translate('PLUGIN_LOGIN.2FA_TURNED_ON')];
+            }
+
+            $secret = $this->login->storedTwoFactorSecret($user);
+            $error = $secret === null
+                ? $language->translate('PLUGIN_LOGIN.2FA_SECRET_NOT_SAVED')
+                : $this->login->newTwoFactorCodeError($user, $secret, $this->post['twofa_code'] ?? null);
+            if ($error !== null) {
+                return ['status' => 'error', 'message' => $error];
+            }
+
+            $user->set('twofa_secret', $secret);
+            $user->set('twofa_enabled', true);
+            $user->save();
+
+            return ['status' => 'success', 'message' => $language->translate('PLUGIN_LOGIN.2FA_TURNED_ON')];
+        });
+
+        return true;
+    }
+
+    /**
+     * [login.twofaDisable] Turn 2FA off and drop the secret. Takes a current
+     * code, so a signed-in session alone can't remove the second factor.
+     *
+     * @return bool
+     */
+    public function taskTwofaDisable()
+    {
+        $this->twoFactorTask(function (UserInterface $user) {
+            if ($this->login->hasActiveTwoFactor($user)) {
+                $error = $this->login->twoFactorCodeError($user, $this->post['twofa_code'] ?? null);
+                if ($error !== null) {
+                    return ['status' => 'error', 'message' => $error];
+                }
+            }
+
+            $user->set('twofa_enabled', false);
+            $user->set('twofa_secret', '');
+            $user->save();
+
+            return ['status' => 'success', 'message' => $this->grav['language']->translate('PLUGIN_LOGIN.2FA_TURNED_OFF')];
+        });
+
+        return true;
+    }
+
+    /**
+     * Run one of the profile page's 2FA panel tasks for the signed-in account
+     * and answer with JSON.
+     *
+     * Only a fully authorized session gets here. During the 2FA challenge the
+     * session user is authenticated but not authorized, and gating on
+     * `exists()` alone let a pending sign-in mint and read the account's new
+     * secret (GHSA-7mgc).
+     *
+     * @param callable(UserInterface): array $action
+     * @return never
+     */
+    private function twoFactorTask(callable $action): void
+    {
+        /** @var UserInterface $user */
+        $user = $this->grav['user'];
+
+        try {
+            $response = $user->exists() && $user->authorized === true
+                ? $action($user)
+                : ['status' => 'error', 'message' => $this->grav['language']->translate('PLUGIN_LOGIN.ACCESS_DENIED')];
         } catch (\Exception $e) {
-            $json_response = ['status' => 'error', 'message' => $e->getMessage()];
+            $response = ['status' => 'error', 'message' => $e->getMessage()];
         }
 
-        // Return JSON
         header('Content-Type: application/json');
-        echo json_encode($json_response);
+        header('Cache-Control: no-store');
+        echo json_encode($response);
         exit;
+    }
+
+    /**
+     * Mail the confirmation link for a waiting email change again, with a fresh
+     * token so the link's day starts over.
+     *
+     * @return bool
+     */
+    public function taskResendEmailChange()
+    {
+        /** @var UserInterface $user */
+        $user = $this->grav['user'];
+        $language = $this->grav['language'];
+        $messages = $this->grav['messages'];
+
+        $this->setRedirect($this->login->getRoute('profile') ?: '/');
+
+        if (!$user->exists() || $user->authorized !== true) {
+            $messages->add($language->translate('PLUGIN_LOGIN.ACCESS_DENIED'), 'error');
+
+            return false;
+        }
+
+        $this->login->refreshEmailFields($user);
+
+        $pending = (string)$user->get('email_pending', '');
+        if ($pending === '') {
+            $messages->add($language->translate('PLUGIN_LOGIN.EMAIL_CHANGE_NOTHING_WAITING'), 'info');
+
+            return false;
+        }
+
+        $limiter = $this->login->getRateLimiter('email_changes');
+        if ($limiter->hasReachedLimit($user->username)) {
+            $messages->add($language->translate(['PLUGIN_LOGIN.EMAIL_CHANGE_TOO_MANY', $limiter->getInterval()]), 'error');
+
+            return false;
+        }
+
+        $limiter->registerRateLimitedAction($user->username);
+        $this->login->requestEmailChange($user, $pending);
+        $messages->add($language->translate(['PLUGIN_LOGIN.EMAIL_CHANGE_SENT', htmlspecialchars($pending, ENT_QUOTES, 'UTF-8')]), 'info');
+
+        return true;
+    }
+
+    /**
+     * Drop a waiting email change. The account keeps its current address.
+     *
+     * @return bool
+     */
+    public function taskCancelEmailChange()
+    {
+        /** @var UserInterface $user */
+        $user = $this->grav['user'];
+        $language = $this->grav['language'];
+        $messages = $this->grav['messages'];
+
+        $this->setRedirect($this->login->getRoute('profile') ?: '/');
+
+        if (!$user->exists() || $user->authorized !== true) {
+            $messages->add($language->translate('PLUGIN_LOGIN.ACCESS_DENIED'), 'error');
+
+            return false;
+        }
+
+        $this->login->refreshEmailFields($user);
+
+        if ((string)$user->get('email_pending', '') === '') {
+            $messages->add($language->translate('PLUGIN_LOGIN.EMAIL_CHANGE_NOTHING_WAITING'), 'info');
+
+            return false;
+        }
+
+        $this->login->clearEmailChange($user);
+        $user->save();
+
+        $messages->add($language->translate(['PLUGIN_LOGIN.EMAIL_CHANGE_CANCELLED', htmlspecialchars((string)$user->get('email', ''), ENT_QUOTES, 'UTF-8')]), 'info');
+
+        return true;
     }
 
     /**
@@ -787,6 +976,17 @@ class Controller
             $this->grav->fireEvent('onFormValidationError', new Event([
                 'form' => $form,
                 'message' => $t->translate("PLUGIN_LOGIN.INVALID_FORM"),
+            ]));
+            return false;
+        }
+
+        // An invitation decides what access a new account gets, so only a signed-in
+        // user who manages accounts may send one. The form itself is not enough:
+        // anyone who can load the page can submit it.
+        if (!$this->login->isAuthenticated(['admin.super', 'api.super', 'admin.users', 'api.users.write'])) {
+            $this->grav->fireEvent('onFormValidationError', new Event([
+                'form' => $form,
+                'message' => $t->translate('PLUGIN_LOGIN.ACCESS_DENIED'),
             ]));
             return false;
         }
@@ -811,6 +1011,10 @@ class Controller
 
         /** @var UserInterface $user */
         $user = $this->grav['user'];
+        // Only a super user may invite someone into super access or into groups.
+        if ($user->authorize('admin.super') !== true && $user->authorize('api.super') !== true) {
+            $invite['account'] = static::stripSuperGrants((array)($invite['account'] ?? []));
+        }
         $issuer = $user->email;
         $invitations = Invitations::getInstance();
         $list = [];
@@ -838,6 +1042,36 @@ class Controller
         }
 
         return true;
+    }
+
+    /**
+     * Remove super access and group membership from an invitation's account settings.
+     * Groups go too, because a group can carry any permission.
+     *
+     * @param array $account
+     * @return array
+     */
+    public static function stripSuperGrants(array $account): array
+    {
+        unset($account['groups']);
+
+        $access = $account['access'] ?? null;
+        if (!is_array($access)) {
+            unset($account['access']);
+
+            return $account;
+        }
+
+        foreach (['admin', 'api'] as $scope) {
+            // A scalar parent grant (`admin: true`) covers `super` as well.
+            if (isset($access[$scope]) && !is_array($access[$scope])) {
+                unset($access[$scope]);
+            }
+            unset($access[$scope]['super'], $access["{$scope}.super"]);
+        }
+        $account['access'] = $access;
+
+        return $account;
     }
 
     /**
