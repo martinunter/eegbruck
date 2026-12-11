@@ -53,7 +53,7 @@ preise:
 gebiet:
     titel: "Wer kann mitmachen?"
     text: "Mitmachen kann, wessen Zählpunkt am Umspannwerk Pinzgau von Salzburg Netz angeschlossen ist. Das ist ungefähr der Raum von Taxenbach bis Niedernsill."
-    abfrage_text: "Ob Ihre Adresse dazugehört, zeigt die Nahebereichsabfrage von Salzburg Netz. Wer seine Zählpunktnummer eingibt, bekommt das genaueste Ergebnis. Als Antwort erhalten Sie zwei Nummern, die Lokal-ID und die Regional-ID."
+    abfrage_text: "Ob Ihre Adresse dazugehört, zeigt die Nahebereichsabfrage von Salzburg Netz. Dafür geben Sie dort Ihre Zählpunktnummer ein. Sie steht auf Ihrer Stromrechnung und beginnt mit AT. Als Antwort erhalten Sie zwei Nummern, die Lokal-ID und die Regional-ID."
     regional_id: "47615830"
     pruefen_titel: "Regional-ID prüfen"
     pruefen_text: "Für uns zählt nur die Regional-ID. Die Lokal-ID können Sie ignorieren. Tragen Sie die Regional-ID aus der Antwort von Salzburg Netz hier ein:"
