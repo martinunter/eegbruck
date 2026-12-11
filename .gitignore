@@ -1,0 +1,3 @@
+# Von Grav automatisch erzeugte Geheimnisse (CSRF, API-JWT) nie versionieren
+config/*-private.php
+config/plugins/*-private.php
