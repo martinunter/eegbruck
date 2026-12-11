@@ -24,5 +24,5 @@ Einspeisern aus Photovoltaik und Wasserkraft wächst die Gemeinschaft stetig.
 ### Nächste Schritte
 
 Interessierte, die der EEG beitreten möchten, können sich jederzeit über das
-[Kontaktformular](/kontakt) oder direkt beim Vorstand melden. Der Beitritt ist kostenlos
-und jederzeit kündbar.
+[Kontaktformular](/kontakt) oder direkt beim Vorstand melden. Die aktuellen Beitrittsbedingungen
+stehen im [Tarifblatt](/aktuelle-tarife); die Mitgliedschaft ist jederzeit kündbar.

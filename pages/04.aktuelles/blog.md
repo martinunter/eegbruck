@@ -6,8 +6,6 @@ content:
     order:
         by: date
         dir: desc
-    limit: 10
-    pagination: true
 ---
 
 ## Aktuelles bei der EEG Bruck und Pinzgauer Zentralraum
