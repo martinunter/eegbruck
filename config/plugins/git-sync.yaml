@@ -29,6 +29,9 @@ git:
   name: GitSync
   email: noreply@unterhofer.at
   bin: git
-  ignore: null
+  ignore: |-
+    config/*-private.php
+    config/plugins/*-private.php
+    config/plugins/email.yaml
   private_key: null
 logging: false
