@@ -14,7 +14,7 @@ Der Beitritt ist für alle gleich: ob Sie Strom einspeisen, beziehen oder beides
 
 ### Voraussetzungen für eine Teilnahme
 
-- Ihr Zählpunkt ist am **Umspannwerk Bruck** angeschlossen (Netzbetreiber **Salzburg Netz**), ungefähr im Raum Taxenbach bis Niedernsill
+- Ihr Zählpunkt ist am **Umspannwerk Pinzgau** angeschlossen (Netzbetreiber **Salzburg Netz**), ungefähr im Raum Taxenbach bis Niedernsill
 - Ob das zutrifft, zeigt die [Nahebereichsabfrage von Salzburg Netz](https://www.salzburgnetz.at/stromnetz/energiegemeinschaften/nahebereichsabfrage.html). Maßgeblich ist der regionale Nahebereich (dasselbe Umspannwerk).
 
 ### So geht's weiter

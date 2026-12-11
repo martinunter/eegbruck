@@ -66,6 +66,23 @@
       {% endif %}
       <p>{{ h.gebiet.abfrage_text }}</p>
       <p><a class="e-knopf" href="{{ h.gebiet.abfrage_url }}" rel="noopener" target="_blank">{{ h.gebiet.abfrage_link_text }}<span class="e-sr"> (öffnet in neuem Fenster)</span></a></p>
+      <form class="e-pruefen" id="regional-pruefen" data-id="{{ h.gebiet.regional_id }}" data-ja="{{ h.gebiet.pruefen_ja }}" data-nein="{{ h.gebiet.pruefen_nein }}" data-fehler="{{ h.gebiet.pruefen_fehler }}" novalidate>
+        <h3>{{ h.gebiet.pruefen_titel }}</h3>
+        <p>{{ h.gebiet.pruefen_text }}</p>
+        <label for="regional-id">Regional-ID</label>
+        <input id="regional-id" name="regional-id" inputmode="numeric" autocomplete="off" maxlength="8" aria-describedby="regional-ergebnis">
+        <button class="e-knopf" type="submit">Prüfen</button>
+        <p id="regional-ergebnis" role="status" aria-live="polite"></p>
+      </form>
+      <script>
+      (function(){var f=document.getElementById('regional-pruefen');if(!f)return;
+      f.addEventListener('submit',function(e){e.preventDefault();
+      var v=f.elements['regional-id'].value.replace(/\s/g,''),r=document.getElementById('regional-ergebnis');
+      r.className='';
+      if(!/^\d{8}$/.test(v)){r.textContent=f.dataset.fehler;r.className='e-nein';return;}
+      if(v===f.dataset.id){r.textContent=f.dataset.ja;r.className='e-ja';}else{r.textContent=f.dataset.nein;r.className='e-nein';}
+      });})();
+      </script>
     </div>
     <figure class="e-karte">
       <img src="{{ url('theme://images/einzugsgebiet.svg') }}" alt="{{ h.gebiet.karte_alt }}" width="1000" height="955" loading="lazy">

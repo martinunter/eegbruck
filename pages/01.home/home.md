@@ -8,7 +8,7 @@ template: home
 # ─────────────────────────────────────────────────────────────
 
 hero:
-    titel: "Strom vom Nachbardach"
+    titel: "Strom vom Nachbarn"
     text: "Wir sind die Erneuerbare-Energie-Gemeinschaft für Bruck an der Glocknerstraße und den Pinzgauer Zentralraum. Was die PV-Anlagen unserer Mitglieder zu viel erzeugen, verbrauchen andere Mitglieder in der Region. Ihre bisherigen Verträge bleiben bestehen."
     button_text: "Mitglied werden"
     button_url: "/anmelden"
@@ -45,9 +45,15 @@ preise:
 
 # Einzugsgebiet – Karte: themes/eeg-bruck/images/einzugsgebiet.svg
 gebiet:
-    titel: "Strom vom Nachbarn"
-    text: "Mitmachen kann, wessen Zählpunkt am Umspannwerk Bruck von Salzburg Netz angeschlossen ist. Das ist ungefähr der Raum von Taxenbach bis Niedernsill."
-    abfrage_text: "Ob Ihre Adresse dazugehört, zeigt die Nahebereichsabfrage von Salzburg Netz. Für uns zählt der regionale Nahebereich, also dasselbe Umspannwerk. Wer seine Zählpunktnummer eingibt, bekommt das genaueste Ergebnis."
+    titel: "Wer kann mitmachen?"
+    text: "Mitmachen kann, wessen Zählpunkt am Umspannwerk Pinzgau von Salzburg Netz angeschlossen ist. Das ist ungefähr der Raum von Taxenbach bis Niedernsill."
+    abfrage_text: "Ob Ihre Adresse dazugehört, zeigt die Nahebereichsabfrage von Salzburg Netz. Wer seine Zählpunktnummer eingibt, bekommt das genaueste Ergebnis. Als Antwort erhalten Sie zwei Nummern, die Lokal-ID und die Regional-ID."
+    regional_id: "47615830"
+    pruefen_titel: "Regional-ID prüfen"
+    pruefen_text: "Für uns zählt nur die Regional-ID. Die Lokal-ID können Sie ignorieren. Tragen Sie die Regional-ID aus der Antwort von Salzburg Netz hier ein:"
+    pruefen_ja: "Diese Regional-ID gehört zum Umspannwerk Pinzgau. Sie können bei uns mitmachen."
+    pruefen_nein: "Diese Regional-ID gehört nicht zum Umspannwerk Pinzgau. Im Zweifel schreiben Sie uns, wir klären es mit Salzburg Netz."
+    pruefen_fehler: "Die Regional-ID besteht aus 8 Ziffern."
     abfrage_link_text: "Zur Nahebereichsabfrage von Salzburg Netz"
     abfrage_url: "https://www.salzburgnetz.at/stromnetz/energiegemeinschaften/nahebereichsabfrage.html"
     karte_alt: "Karte des Pinzgaus. Hervorgehoben sind Taxenbach, Bruck, Fusch, Zell am See, Kaprun, Piesendorf und Niedernsill."
@@ -55,9 +61,9 @@ gebiet:
 
 # Mitgliederzahl – einmal im Monat aktualisieren (Zahl UND Stand)
 mitglieder:
-    anzahl: "[Zahl]"
+    anzahl: "555"
     text: "Mitglieder teilen schon Strom in der Region"
-    stand: "[Monat Jahr]"
+    stand: "Dezember 2026"
 
 schritte_titel: "So werden Sie Mitglied"
 schritte_einleitung: "Der Ablauf ist derselbe, ob Sie Strom einspeisen, beziehen oder beides."
@@ -82,7 +88,7 @@ faq:
     - frage: "Kann ich wieder austreten?"
       antwort: "Ja, jederzeit. Es gibt keine Bindung."
     - frage: "Gehört meine Adresse zum Gebiet der EEG?"
-      antwort: "Entscheidend ist, ob Ihr Zählpunkt am Umspannwerk Bruck hängt. Das prüfen Sie mit der Nahebereichsabfrage von Salzburg Netz. Im Zweifel klären wir es beim Beitritt mit dem Netzbetreiber."
+      antwort: "Entscheidend ist, ob Ihr Zählpunkt am Umspannwerk Pinzgau hängt. Das prüfen Sie mit der Nahebereichsabfrage von Salzburg Netz: Die Regional-ID in der Antwort muss 47615830 lauten. Im Zweifel klären wir es beim Beitritt mit dem Netzbetreiber."
     - frage: "Wer steckt hinter der EEG?"
       antwort: "Ein Verein aus der Region, der nicht gewinnorientiert arbeitet. Der Vorstand ist unten aufgeführt."
 

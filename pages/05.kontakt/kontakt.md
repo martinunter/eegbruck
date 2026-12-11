@@ -29,7 +29,7 @@ formular:
         - "Abrechnung"
         - "Sonstiges"
 
-hinweis_netzgebiet: "Alle, deren Zählpunkt am Umspannwerk Bruck (Netzbetreiber Salzburg Netz) angeschlossen ist. Ob das bei Ihnen zutrifft, zeigt die Nahebereichsabfrage von Salzburg Netz."
+hinweis_netzgebiet: "Alle, deren Zählpunkt am Umspannwerk Pinzgau (Netzbetreiber Salzburg Netz) angeschlossen ist. Ob das bei Ihnen zutrifft, zeigt die Nahebereichsabfrage von Salzburg Netz."
 
 # ── Grav Form Plugin Definition ──
 form:

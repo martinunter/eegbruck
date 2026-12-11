@@ -211,3 +211,12 @@ body.e {
   .e-nav { gap: .25rem 1rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ── Regional-ID-Prüfung ── */
+.e-pruefen { margin-top: 2rem; padding: 1.25rem; background: var(--nebel); }
+.e-pruefen h3 { margin-top: 0; }
+.e-pruefen label { display: block; font-weight: 700; margin-bottom: .25rem; }
+.e-pruefen input { font: inherit; padding: .6rem .75rem; border: 2px solid var(--wald); width: 11rem; max-width: 100%; margin-right: .5rem; }
+.e-pruefen #regional-ergebnis { margin: 1rem 0 0; font-weight: 700; }
+.e-pruefen .e-ja { color: #14602c; }
+.e-pruefen .e-nein { color: #9b1c14; }
