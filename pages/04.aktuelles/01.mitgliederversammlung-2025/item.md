@@ -13,7 +13,7 @@ Glocknerstraße und Pinzgauer Zentralraum statt.
 
 Die aktuellen Energietarife für das Jahr 2025 wurden von allen anwesenden Mitgliedern
 **einstimmig beschlossen**. Die Tarife gelten ab sofort für alle Mitglieder der
-Energiegemeinschaft. Details zu den aktuellen Tarifen finden Sie auf der
+Energiegemeinschaft. Die heute gültigen Tarife stehen auf der
 [Tarifübersicht](/aktuelle-tarife).
 
 ### Wachsende Gemeinschaft

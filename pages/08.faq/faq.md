@@ -16,5 +16,7 @@ faq:
     - frage: "Gehört meine Adresse zum Gebiet der EEG?"
       antwort: "Entscheidend ist, ob Ihr Zählpunkt am Umspannwerk Pinzgau hängt. Das prüfen Sie mit der Nahebereichsabfrage von Salzburg Netz: Die Regional-ID in der Antwort muss 47615830 lauten. Im Zweifel klären wir es beim Beitritt mit dem Netzbetreiber."
     - frage: "Wer steckt hinter der EEG?"
-      antwort: "Ein Verein aus der Region, der nicht gewinnorientiert arbeitet. Der Vorstand ist unten aufgeführt."
+      antwort: "Ein Verein aus der Region, der nicht gewinnorientiert arbeitet. Den Vorstand finden Sie auf der Startseite."
+      link_text: "Zum Vorstand"
+      link_url: "/#vorstand"
 ---

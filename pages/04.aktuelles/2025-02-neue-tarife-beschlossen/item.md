@@ -10,5 +10,5 @@ Einsparungsvorteil!
 
 Wir danken allen Mitgliedern und denen, die es werden wollen, für die rege Teilnahme.
 
-Die genauen Tarifdetails entnehmen Sie bitte dem Tarifblatt auf unserer
+Die aktuell gültigen Tarife finden Sie auf unserer
 [Tarife-Seite](/aktuelle-tarife).

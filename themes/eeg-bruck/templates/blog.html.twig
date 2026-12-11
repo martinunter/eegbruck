@@ -8,6 +8,7 @@
 </section>
 <section class="e-abschnitt e-abschnitt-oben">
   <div class="e-wrap e-schmal">
+    {% if content %}<div class="e-text">{{ content|raw }}</div>{% endif %}
     <ul class="e-beitraege">
       {% for item in page.collection %}
       <li>

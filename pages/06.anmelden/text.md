@@ -3,8 +3,6 @@ title: Anmelden leicht gemacht
 untertitel: "Unverbindlich abklären, ob ein Beitritt zur EEG für Sie Sinn macht."
 ---
 
-## Anmelden leicht gemacht!
-
 Wenn Sie gerne unverbindlich abklären möchten, ob der Beitritt zur EEG Sinn macht,
 nehmen Sie einfach Kontakt mit uns auf. Wir senden Ihnen das **Datenerhebungsblatt** zu
 und besprechen gemeinsam alle weiteren Schritte. Sie erreichen uns per E-Mail unter

@@ -85,7 +85,7 @@ body.e {
 .e-preis-paar > div { border-top: 3px solid var(--wald); padding-top: 1rem; }
 .e-preis-paar dt { font-weight: 700; font-size: 1.125rem; }
 .e-preis-paar dd { margin: 0; max-width: 26rem; }
-.e-preis { white-space: nowrap; font-size: clamp(2.25rem, 5.2vw, 4rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin: .25rem 0 .5rem !important; font-variant-numeric: tabular-nums; }
+.e-preis { white-space: nowrap; font-size: clamp(1.75rem, 5.2vw, 4rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; margin: .25rem 0 .5rem !important; font-variant-numeric: tabular-nums; }
 .e-stand { font-size: 1rem; margin: 0; }
 .e-preise a { color: var(--wald); font-weight: 700; }
 
@@ -136,9 +136,6 @@ body.e {
 
 /* ── Einzugsgebiet: Text links, Karte rechts ── */
 .e-gebiet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: center; }
-.e-zahl { margin: 1.75rem 0; padding: 1rem 0; border-top: 3px solid var(--sonne); border-bottom: 1px solid #cfdde6; }
-.e-zahl strong { display: block; font-size: clamp(2.5rem, 6vw, 3.75rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.e-zahl .e-klein { display: block; margin-top: .35rem; }
 .e-karte { margin: 0; }
 .e-karte img { display: block; width: 100%; }
 .e-karte figcaption { font-size: .9rem; margin-top: .5rem; color: #4a5a52; }
@@ -192,9 +189,8 @@ body.e {
 /* ── Fuß ── */
 .e-fuss { background: var(--wald); color: #e9efe9; padding: 2.5rem 0; font-size: 1rem; }
 .e-fuss a { color: #fff; }
-.e-fuss-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem 2rem; }
+.e-fuss-inner { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem 2rem; }
 .e-fuss p { margin: 0; }
-.e-fuss-inner { align-items: flex-start; }
 
 /* ── Mobil ── */
 @media (max-width: 52rem) {
@@ -226,3 +222,7 @@ body.e {
 .e-band img { display: block; width: 100%; height: clamp(8rem, 15vw, 13rem); object-fit: cover; object-position: 50% 60%; }
 .e-foto { display: block; width: 100%; height: clamp(8rem, 14vw, 11rem); object-fit: cover; object-position: 50% 55%; margin-bottom: 1.5rem; }
 .e-foto-haus { object-position: 50% 42%; }
+
+/* Markdown-Tabellen auf schmalen Bildschirmen scrollbar */
+.e-text table { display: block; max-width: 100%; overflow-x: auto; }
+.e-pruefen[hidden] { display: none; }
