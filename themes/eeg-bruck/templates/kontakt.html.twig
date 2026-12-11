@@ -27,19 +27,7 @@
 
     <div>
       <h2>{{ k.abschnitt_formular|default('Nachricht senden') }}</h2>
-      <form class="e-formular" method="post" action="{{ page.url }}">
-        <input type="hidden" name="__form-name__" value="contact-form">
-        {{ nonce_field('contact-form')|raw }}
-        <label for="name">{{ k.formular.label_name|default('Ihr Name') }} *</label>
-        <input type="text" id="name" name="name" required autocomplete="name" placeholder="{{ k.formular.placeholder_name|default('Max Mustermann') }}">
-        <label for="email">{{ k.formular.label_email|default('E-Mail-Adresse') }} *</label>
-        <input type="email" id="email" name="email" required autocomplete="email" placeholder="{{ k.formular.placeholder_email|default('max@beispiel.at') }}">
-        <label for="betreff">{{ k.formular.label_betreff|default('Betreff') }}</label>
-        <select id="betreff" name="betreff">{% for o in k.formular.betreff_optionen %}<option>{{ o }}</option>{% endfor %}</select>
-        <label for="nachricht">{{ k.formular.label_nachricht|default('Ihre Nachricht') }} *</label>
-        <textarea id="nachricht" name="nachricht" rows="6" required placeholder="{{ k.formular.placeholder_nachricht|default('Schreiben Sie uns …') }}"></textarea>
-        <button type="submit" class="e-knopf">Nachricht absenden</button>
-      </form>
+      <div class="e-formular">{% include 'forms/form.html.twig' %}</div>
     </div>
   </div>
 </section>

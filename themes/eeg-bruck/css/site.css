@@ -177,14 +177,22 @@ body.e {
 .e-zurueck { margin-top: 3rem; font-weight: 700; }
 
 /* ── Formular ── */
-.e-formular { display: grid; gap: .35rem; max-width: 32rem; }
-.e-formular label { font-weight: 700; font-size: 1rem; margin-top: .75rem; }
+.e-formular { max-width: 32rem; }
+.e-formular .form-field { margin-bottom: 1.1rem; }
+.e-formular label { display: block; font-weight: 700; font-size: 1rem; margin-bottom: .35rem; }
+.e-formular .required { color: #9b1c14; }
 .e-formular input, .e-formular select, .e-formular textarea {
   font: inherit; font-size: 1rem; padding: .7rem .8rem;
   border: 1px solid #8fa9b9; border-radius: 4px; background: #fff; color: var(--wald); width: 100%;
 }
 .e-formular textarea { resize: vertical; }
-.e-formular button { margin-top: 1.25rem; border: 0; cursor: pointer; font: inherit; font-weight: 700; justify-self: start; }
+.e-formular .form-messages:empty { display: none; }
+.e-formular .notices { padding: .9rem 1rem; margin: 0 0 1.25rem; border-left: 4px solid var(--wald); background: var(--nebel); }
+.e-formular .notices p { margin: 0; max-width: none; }
+.e-formular .notices.success { border-color: #14602c; }
+.e-formular .notices.error { border-color: #9b1c14; color: #9b1c14; font-weight: 700; }
+.e-formular .button { margin-top: .5rem; border: 0; cursor: pointer; font: inherit; font-weight: 700; background: var(--wald); color: #fff; padding: .85rem 1.5rem; border-radius: 4px; }
+.e-formular .button:hover { background: #000; }
 
 /* ── Fuß ── */
 .e-fuss { background: var(--wald); color: #e9efe9; padding: 2.5rem 0; font-size: 1rem; }
