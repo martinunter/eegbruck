@@ -135,7 +135,7 @@ body.e {
 .e-schluss a { font-weight: 700; white-space: nowrap; }
 
 /* ── Einzugsgebiet: Text links, Karte rechts ── */
-.e-gebiet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2.5rem 4rem; align-items: center; }
+.e-gebiet { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: center; }
 .e-zahl { margin: 1.75rem 0; padding: 1rem 0; border-top: 3px solid var(--sonne); border-bottom: 1px solid #cfdde6; }
 .e-zahl strong { display: block; font-size: clamp(2.5rem, 6vw, 3.75rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 .e-zahl .e-klein { display: block; margin-top: .35rem; }
