@@ -1,3 +1,41 @@
+# v2.1.9
+## 11/23/2026
+
+1. [](#bugfix)
+    * Modular pages work with Grav 2's Twig 3 compatibility mode turned off, instead of failing with an "Unexpected token" error [getgrav/grav-theme-quark#220](https://github.com/getgrav/grav-theme-quark/issues/220)
+
+# v2.1.8
+## 11/13/2026
+
+1. [](#bugfix)
+    * A form that shows its errors beside each field now says to check the highlighted fields, instead of an empty "Validation failed:" message
+
+# v2.1.7
+## 10/26/2026
+
+1. [](#bugfix)
+    * The Popular Tags sidebar on a blog post lists the blog's tags instead of coming up empty [getgrav/grav-theme-quark2#29](https://github.com/getgrav/grav-theme-quark2/pull/29)
+
+# v2.1.6
+## 10/22/2026
+
+1. [](#bugfix)
+    * The archives sidebar now lists posts by year when the Archives plugin's date format is set to `Y`, instead of showing every entry as 1970 [getgrav/grav-plugin-archives#39](https://github.com/getgrav/grav-plugin-archives/issues/39)
+
+# v2.1.5
+## 08/04/2026
+
+1. [](#bugfix)
+    * The theme no longer ships a rule that kept custom logos out of your site's git repository
+
+# v2.1.4
+## 07/17/2026
+
+1. [](#new)
+    * Tag lists now respect an optional `filterend` limit so you can cap how many tags are shown ([#219](https://github.com/getgrav/grav-theme-quark/issues/219))
+2. [](#bugfix)
+    * Removed a development template that was inadvertently packaged in 2.1.3
+
 # v2.1.2
 ## 8/25/2025
 
