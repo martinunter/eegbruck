@@ -15,6 +15,12 @@ hero:
     link_text: "Tarife ansehen"
     link_url: "/aktuelle-tarife"
 
+# Fotos (Dummy-Bilder, vor Go-live durch Vereinsfotos ersetzen) – Dateien: themes/eeg-bruck/images/foto-*-1600.jpg / -800.jpg
+fotos:
+    landschaft_alt: "Abendhimmel mit orange leuchtenden Wolken über dem Pinzgauer Tal"
+    pv_alt: "Photovoltaikmodul auf einem Schindeldach, im Hintergrund verschneite Berge"
+    blume_alt: "Pusteblume im Gegenlicht der Sonne"
+
 eckpunkte:
     - "Kein jährlicher Mitgliedsbeitrag"
     - "Jederzeit kündbar"

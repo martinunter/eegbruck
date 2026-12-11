@@ -20,9 +20,14 @@
   </div>
 </section>
 
+<figure class="e-band">
+  <img src="{{ url('theme://images/foto-landschaft-1600.jpg') }}" srcset="{{ url('theme://images/foto-landschaft-800.jpg') }} 800w, {{ url('theme://images/foto-landschaft-1600.jpg') }} 1600w" sizes="100vw" alt="{{ h.fotos.landschaft_alt }}" width="1600" height="1200" fetchpriority="high">
+</figure>
+
 <section class="e-abschnitt e-abschnitt-linie">
   <div class="e-wrap e-zwei">
     <div>
+      <img class="e-foto" src="{{ url('theme://images/foto-pv-dach-1600.jpg') }}" srcset="{{ url('theme://images/foto-pv-dach-800.jpg') }} 800w, {{ url('theme://images/foto-pv-dach-1600.jpg') }} 1600w" sizes="(max-width: 52rem) 100vw, 36rem" alt="{{ h.fotos.pv_alt }}" width="1600" height="1200" loading="lazy">
       <h2>{{ h.erzeuger.titel }}</h2>
       <p>{{ h.erzeuger.text }}</p>
     </div>
@@ -102,6 +107,10 @@
     </ol>
   </div>
 </section>
+
+<figure class="e-band">
+  <img src="{{ url('theme://images/foto-pusteblume-1600.jpg') }}" srcset="{{ url('theme://images/foto-pusteblume-800.jpg') }} 800w, {{ url('theme://images/foto-pusteblume-1600.jpg') }} 1600w" sizes="100vw" alt="{{ h.fotos.blume_alt }}" width="1600" height="1200" loading="lazy" style="object-position: 50% 45%">
+</figure>
 
 <section class="e-abschnitt" id="fragen">
   <div class="e-wrap e-schmal">

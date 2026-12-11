@@ -220,3 +220,8 @@ body.e {
 .e-pruefen #regional-ergebnis { margin: 1rem 0 0; font-weight: 700; }
 .e-pruefen .e-ja { color: #14602c; }
 .e-pruefen .e-nein { color: #9b1c14; }
+
+/* ── Fotos ── */
+.e-band { margin: 0; }
+.e-band img { display: block; width: 100%; height: clamp(14rem, 34vw, 28rem); object-fit: cover; object-position: 50% 55%; }
+.e-foto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1.5rem; }
