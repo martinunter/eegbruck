@@ -223,5 +223,5 @@ body.e {
 
 /* ── Fotos ── */
 .e-band { margin: 0; }
-.e-band img { display: block; width: 100%; height: clamp(14rem, 34vw, 28rem); object-fit: cover; object-position: 50% 55%; }
-.e-foto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 1.5rem; }
+.e-band img { display: block; width: 100%; height: clamp(8rem, 15vw, 13rem); object-fit: cover; object-position: 50% 60%; }
+.e-foto { display: block; width: 100%; height: clamp(8rem, 14vw, 11rem); object-fit: cover; object-position: 50% 55%; margin-bottom: 1.5rem; }
